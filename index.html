@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Study Workspace — Miku Turquoise & Yellow 🎧🍞</title>
+  <title>Miku Turquoise Study & Negi Gacha 🎧🥬</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Fredoka (chữ tròn giống mẫu) & Quicksand -->
+  <!-- Google Fonts: Fredoka (font tròn bubble) & Quicksand -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
@@ -21,13 +21,13 @@
           },
           colors: {
             turq: {
-              light: '#E0F7FA',
-              mint: '#D4F3EF',
-              main: '#98D5DC',
-              dark: '#769399',
-              deep: '#45A29E',
-              charcoal: '#475259',
-              pillGray: '#CFD6DA',
+              pale: '#F0FCFD',
+              light: '#D8F6F8',
+              mint: '#AEECEF',
+              main: '#7CD4DA',
+              mid: '#4EBAC2',
+              deep: '#2B8A92',
+              slate: '#37474F',
             }
           }
         }
@@ -44,411 +44,851 @@
       margin: 0;
       min-height: 100vh;
       font-family: 'Quicksand', sans-serif;
-      color: #3E4A52;
-      background-color: #E6F8FA;
+      color: #2F3E46;
+      background-color: #D9F5F7;
+      background-image: url('https://i.pinimg.com/1200x/e1/93/fd/e193fde9abc5b0316f2922ec60385f62.jpg');
       background-size: cover;
       background-position: right center;
       background-repeat: no-repeat;
       background-attachment: fixed;
       overflow-x: hidden;
-      transition: background-color 0.35s ease;
     }
 
-    /* ================= THEME 1: MIKU TURQUOISE ================= */
-    body.theme-miku .workspace-glass {
-      background: rgba(255, 255, 255, 0.76);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border-radius: 28px;
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 18px 45px rgba(71, 82, 89, 0.12);
+    /* Khung kính mờ nhẹ giữ nền Miku rõ nét bên phải nhưng chữ luôn dễ đọc */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 2.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 16px 42px rgba(43, 138, 146, 0.14);
     }
 
-    body.theme-miku .timer-circle {
-      width: 235px;
-      height: 235px;
+    /* Đồng hồ tròn turquoise */
+    .timer-circle {
+      width: 230px;
+      height: 230px;
       border-radius: 50%;
-      background-color: #98D5DC;
-      border: 4px solid #475259;
-      box-shadow: 0 10px 25px rgba(71, 82, 89, 0.14), inset 0 6px 14px rgba(255, 255, 255, 0.45);
-      transition: all 0.25s ease;
+      background: radial-gradient(circle at 30% 25%, #BCEFF2 0%, #83D7DD 72%, #67C5CC 100%);
+      border: 4.5px solid #37474F;
+      box-shadow: 0 12px 28px rgba(55, 71, 79, 0.16), inset 0 6px 14px rgba(255, 255, 255, 0.55);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    body.theme-miku .timer-circle.running {
-      box-shadow: 0 0 0 8px rgba(152, 213, 220, 0.35), 0 12px 28px rgba(69, 162, 158, 0.28);
+    .timer-circle.running {
+      box-shadow: 0 0 0 9px rgba(124, 212, 218, 0.35), 0 14px 32px rgba(43, 138, 146, 0.28);
     }
 
-    body.theme-miku .timer-outline-text {
+    .timer-bubble-text {
       font-family: 'Fredoka', sans-serif;
       color: #FFFFFF;
-      -webkit-text-stroke: 3.5px #475259;
+      -webkit-text-stroke: 3.8px #37474F;
       paint-order: stroke fill;
-      text-shadow: 0 4px 0 rgba(71, 82, 89, 0.22);
+      text-shadow: 0 4px 0 rgba(55, 71, 79, 0.2);
     }
 
-    body.theme-miku .task-header-box {
-      background-color: #98D5DC;
-      border: 3.5px solid #475259;
+    /* Hộp tiêu đề TASK */
+    .task-header-box {
+      background: linear-gradient(180deg, #AEECEF 0%, #83D7DD 100%);
+      border: 3.5px solid #37474F;
       border-radius: 18px;
-      box-shadow: 0 6px 16px rgba(71, 82, 89, 0.1), inset 0 3px 8px rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 16px rgba(55, 71, 79, 0.12), inset 0 3px 8px rgba(255, 255, 255, 0.5);
     }
 
-    body.theme-miku .bubble-outline-text {
+    .bubble-title {
       font-family: 'Fredoka', sans-serif;
       color: #FFFFFF;
-      -webkit-text-stroke: 3px #475259;
+      -webkit-text-stroke: 3px #37474F;
       paint-order: stroke fill;
-      text-shadow: 0 3px 0 rgba(71, 82, 89, 0.25);
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
+      text-shadow: 0 3px 0 rgba(55, 71, 79, 0.22);
     }
 
-    /* ================= THEME 2: YELLOW (BUTTER CREAM & TOAST) ================= */
-    body.theme-yellow {
-      background-color: #FFF7D6 !important;
-      background-image: radial-gradient(#B4D2F0 7.5px, transparent 8px) !important;
-      background-size: 64px 64px !important;
-      background-position: 16px 16px !important;
-      background-repeat: repeat !important;
-      color: #4A5568;
+    /* Hòa trộn xóa nền trắng cho ảnh Hành Lá & nhân vật Miku Gacha */
+    .cutout-multiply {
+      mix-blend-mode: multiply;
+      filter: contrast(1.06) saturate(1.05);
     }
 
-    body.theme-yellow .workspace-glass {
-      background: rgba(255, 253, 247, 0.90);
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
-      border-radius: 32px;
-      border: 2px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 14px 40px rgba(180, 210, 240, 0.28), 0 4px 16px rgba(0, 0, 0, 0.03);
+    /* Khung ảnh Polaroid dán Washi Tape */
+    .polaroid-card {
+      background: #FFFFFF;
+      border: 2.5px solid #37474F;
+      border-radius: 16px;
+      box-shadow: 4px 7px 0 rgba(55, 71, 79, 0.15);
+      transform: rotate(-1.5deg);
+      transition: transform 0.2s ease;
+    }
+    .polaroid-card:hover {
+      transform: rotate(0deg) scale(1.01);
     }
 
-    body.theme-yellow .timer-circle {
-      width: 245px;
-      height: 245px;
-      border-radius: 50%;
-      background-color: #FFF5D6;
-      border: 4.5px solid #B5D2F1;
-      box-shadow: 0 10px 24px rgba(181, 210, 241, 0.24);
-      transition: all 0.25s ease;
+    .washi-tape {
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(124, 212, 218, 0.85),
+        rgba(124, 212, 218, 0.85) 8px,
+        rgba(216, 246, 248, 0.92) 8px,
+        rgba(216, 246, 248, 0.92) 16px
+      );
+      border: 1.5px solid rgba(55, 71, 79, 0.35);
     }
 
-    body.theme-yellow .timer-circle.running {
-      box-shadow: 0 0 0 8px rgba(181, 210, 241, 0.32), 0 12px 28px rgba(181, 210, 241, 0.38);
-    }
-
-    body.theme-yellow .timer-outline-text {
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      color: #FFFFFF;
-      -webkit-text-stroke: 5px #B5D2F1;
-      paint-order: stroke fill;
-      filter: drop-shadow(0 2px 0 rgba(181, 210, 241, 0.35));
-    }
-
-    body.theme-yellow .task-header-box {
-      background-color: #EFF4E6;
-      border: 2.5px solid #CBDCE2;
-      border-radius: 18px;
-      box-shadow: 0 4px 12px rgba(203, 220, 226, 0.25);
-    }
-
-    body.theme-yellow .bubble-outline-text {
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      color: #FFFFFF;
-      -webkit-text-stroke: 0px transparent;
-      letter-spacing: 0.22em;
-      text-shadow: 0 1.5px 0 rgba(178, 198, 206, 0.6);
-    }
-
-    /* Thanh cuộn tinh tế cho danh sách task */
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: rgba(207, 214, 218, 0.3);
-      border-radius: 999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #98D5DC;
-      border-radius: 999px;
-    }
-    body.theme-yellow .custom-scroll::-webkit-scrollbar-thumb {
-      background: #B5D2F1;
-    }
-
-    /* Sticky Note kéo thả tự do (Theme Miku: vuông bo góc) */
+    /* Sticky Note kéo thả tự do */
     .sticky-note {
       position: absolute;
-      width: 235px;
-      min-height: 195px;
+      width: 230px;
+      min-height: 190px;
       border-radius: 20px;
-      border: 2.5px solid #475259;
-      box-shadow: 4px 7px 0px rgba(71, 82, 89, 0.18), 0 10px 22px rgba(69, 162, 158, 0.16);
+      border: 2.5px solid #37474F;
+      box-shadow: 4px 7px 0 rgba(55, 71, 79, 0.16), 0 10px 22px rgba(43, 138, 146, 0.14);
       cursor: grab;
       user-select: none;
-      transition: box-shadow 0.2s ease, transform 0.12s ease;
       z-index: 25;
+      transition: box-shadow 0.2s ease;
     }
-
     .sticky-note:active {
       cursor: grabbing;
       z-index: 45 !important;
-      box-shadow: 7px 12px 0px rgba(71, 82, 89, 0.22), 0 16px 30px rgba(69, 162, 158, 0.24);
+      box-shadow: 7px 12px 0 rgba(55, 71, 79, 0.22);
     }
-
-    /* Sticky Note hình lát bánh mì nướng (Theme Yellow: 3 mẫu bánh mì) */
-    .toast-sticky {
-      position: absolute;
-      width: 245px;
-      height: 255px;
-      cursor: grab;
-      user-select: none;
-      z-index: 25;
-      filter: drop-shadow(0 8px 16px rgba(74, 85, 104, 0.13));
-      transition: filter 0.2s ease, transform 0.12s ease;
-    }
-
-    .toast-sticky:active {
-      cursor: grabbing;
-      z-index: 45 !important;
-      filter: drop-shadow(0 14px 24px rgba(74, 85, 104, 0.22));
-    }
-
-    .toast-controls {
-      opacity: 0;
-      transform: translateY(-4px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    .toast-sticky:hover .toast-controls,
-    .toast-sticky:focus-within .toast-controls {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     .sticky-textarea {
       cursor: text;
       user-select: text;
       resize: none;
       background: transparent;
       outline: none;
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
-    @keyframes floatSticker {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-3px) rotate(4deg); }
+    /* Thanh cuộn tinh tế */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
     }
-    .sticker-float {
-      animation: floatSticker 3s ease-in-out infinite;
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(174, 236, 239, 0.25);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #7CD4DA;
+      border-radius: 999px;
+    }
+
+    /* Hiệu ứng máy Gacha rung & xoay núm */
+    @keyframes gachaShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-6px) rotate(-2deg); }
+      40% { transform: translateX(6px) rotate(2deg); }
+      60% { transform: translateX(-5px) rotate(-1.5deg); }
+      80% { transform: translateX(5px) rotate(1.5deg); }
+    }
+    .gacha-shaking {
+      animation: gachaShake 0.45s ease-in-out infinite;
+    }
+
+    @keyframes capsuleBounce {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(10deg); }
+    }
+    .capsule-bouncing {
+      animation: capsuleBounce 0.35s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .float-slow {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    /* Sổ Collection (Bìa sách & Trang mở 2 bên) */
+    .book-cover-card {
+      box-shadow: -10px 14px 30px rgba(43, 138, 146, 0.28), inset 8px 0 16px rgba(255, 255, 255, 0.45);
+      border: 3.5px solid #37474F;
+      border-radius: 14px 26px 26px 14px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .book-cover-card:hover {
+      transform: translateY(-4px) scale(1.01);
+    }
+
+    .book-open-spread {
+      background-color: #FFFDF7;
+      background-image: url('https://i.pinimg.com/1200x/f2/aa/49/f2aa49078410bba16cfa53c7abe38e12.jpg');
+      background-size: cover;
+      background-position: center;
+      border: 3.5px solid #37474F;
+      border-radius: 26px;
+      box-shadow: 0 20px 50px rgba(43, 138, 146, 0.24);
+    }
+
+    /* Hộp thoại Visual Novel */
+    .vn-dialogue-box {
+      background: linear-gradient(180deg, rgba(240, 252, 253, 0.94) 0%, rgba(216, 246, 248, 0.96) 100%);
+      backdrop-filter: blur(8px);
+      border: 3px solid #37474F;
+      border-radius: 24px;
+      box-shadow: 0 14px 36px rgba(43, 138, 146, 0.26);
     }
   </style>
 </head>
-<body id="main-body" class="theme-miku p-3 sm:p-6 md:p-8 pb-20 flex items-center justify-center">
+<body class="p-3 sm:p-5 md:p-6 pb-24">
 
-  <!-- Họa tiết SVG dùng chung cho 3 mẫu Sticky Note lát bánh mì (Theme Yellow) -->
-  <svg width="0" height="0" class="hidden" aria-hidden="true">
-    <defs>
-      <!-- Mẫu 1: Nền Mint (#D2FCF6) + lưới dấu cộng nhỏ (+) -->
-      <pattern id="pat-mint-plus" width="18" height="18" patternUnits="userSpaceOnUse">
-        <rect width="18" height="18" fill="#D2FCF6" />
-        <path d="M9 6.5 V11.5 M6.5 9 H11.5" stroke="#6E8B88" stroke-width="1.2" stroke-linecap="round" />
-      </pattern>
+  <!-- Toast thông báo nhận Hành Lá / Gacha / Hệ thống -->
+  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
 
-      <!-- Mẫu 2: Nền Trắng (#FFFFFF) + lưới trái tim mini xám than -->
-      <pattern id="pat-white-heart" width="18" height="18" patternUnits="userSpaceOnUse">
-        <rect width="18" height="18" fill="#FFFFFF" />
-        <path d="M9 11.8 C9 11.8 6.2 9.9 6.2 8.1 C6.2 7.1 7 6.5 7.8 6.5 C8.3 6.5 8.8 6.8 9 7.3 C9.2 6.8 9.7 6.5 10.2 6.5 C11 6.5 11.8 7.1 11.8 8.1 C11.8 9.9 9 11.8 9 11.8 Z" fill="#6E6E6E" />
-      </pattern>
-
-      <!-- Mẫu 3: Nền Vàng Kem (#FCFCE2) + lưới dấu cộng nhỏ (+) -->
-      <pattern id="pat-cream-plus" width="18" height="18" patternUnits="userSpaceOnUse">
-        <rect width="18" height="18" fill="#FCFCE2" />
-        <path d="M9 6.5 V11.5 M6.5 9 H11.5" stroke="#7A7A6E" stroke-width="1.2" stroke-linecap="round" />
-      </pattern>
-    </defs>
-  </svg>
-
-  <!-- Toast thông báo nhỏ gọn -->
-  <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- Khung làm việc chính bán trong suốt (giống hệt bố cục mẫu) -->
-  <main id="workspace-container" class="workspace-glass relative w-full max-w-[1320px] min-h-[calc(100vh-5.5rem)] p-5 sm:p-8 md:p-10 overflow-hidden">
-
-    <!-- Nút nhỏ góc dưới phải để đổi ảnh nền riêng cho Miku theme nếu cần -->
-    <div id="miku-bg-control" class="fixed bottom-4 right-5 z-40 flex items-center gap-2">
-      <label for="bg-upload-input" title="Tải ảnh nền Miku từ máy của bạn" class="cursor-pointer px-3 py-1.5 rounded-full bg-white/90 hover:bg-turq-light text-[#475259] text-xs font-bold border-2 border-[#475259]/30 shadow-sm transition flex items-center gap-1.5">
-        <span>🖼️</span> Đổi ảnh nền
-      </label>
-      <input id="bg-upload-input" type="file" accept="image/*" class="hidden" onchange="handleBgUpload(event)" />
+  <!-- ===================================================================== -->
+  <!-- THANH HEADER TRÊN CÙNG: TIỀN HÀNH LÁ (NEGI) + BADGE + ÂM THANH -->
+  <!-- ===================================================================== -->
+  <header class="max-w-[1340px] mx-auto mb-4 flex flex-wrap items-center justify-between gap-3 relative z-30">
+    <!-- Thương hiệu & Badge đang đeo -->
+    <div class="flex items-center gap-2.5 bg-white/88 backdrop-blur-md px-4 py-2 rounded-full border-2 border-[#37474F] shadow-sm">
+      <span class="text-xl">🎧</span>
+      <span class="font-bubble font-bold text-base sm:text-lg text-[#2B8A92] tracking-wide">Miku Study Desk</span>
+      <span id="header-equipped-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-turq-light border border-[#37474F]/40 text-xs font-bold text-[#2F3E46]">
+        <!-- Render huy hiệu đang đeo -->
+      </span>
     </div>
 
-    <!-- Bố cục 3 cột theo mẫu: Trái (Timer) - Giữa (TASK) - Phải (+ add sticky note) -->
-    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-      <!-- CỘT 1: ĐỒNG HỒ BẤM GIỜ (TIMER) -->
-      <section class="lg:col-span-4 flex flex-col items-center pt-2">
-        <!-- Hình tròn đồng hồ -->
-        <div id="timer-circle" class="timer-circle flex items-center justify-center select-none relative">
-          <span id="timer-display" class="timer-outline-text text-[54px] sm:text-[60px] font-bold tracking-wider">
-            25:00
-          </span>
+    <!-- Cụm bên phải: Số Hành Lá (Negi) + Nút gọi Miku VN + Nút Âm thanh -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Ví Hành Lá (Negi) với icon xóa nền trắng bằng mix-blend-multiply -->
+      <button onclick="switchPage('store')" title="Bấm để mở Negi Store & Gacha" class="group flex items-center gap-2 bg-white/95 hover:bg-turq-pale px-3.5 py-1.5 rounded-full border-2 border-[#37474F] shadow-sm transition cursor-pointer">
+        <div class="w-7 h-7 rounded-full bg-white flex items-center justify-center overflow-hidden shrink-0">
+          <img
+            src="https://i.pinimg.com/1200x/c4/a1/11/c4a111defb916f988f4b8cee3321d61e.jpg"
+            alt="Hành Lá Negi"
+            class="w-7 h-7 object-contain cutout-multiply group-hover:scale-110 transition"
+            onerror="this.outerHTML='<span class=\'text-lg\'>🥬</span>'"
+          />
         </div>
-
-        <!-- 2 nút hình viên thuốc: start & reset -->
-        <div class="flex items-center justify-center gap-4 mt-5">
-          <button id="start-pause-btn" onclick="toggleTimer()" class="min-w-[104px] px-6 py-2 rounded-full bg-[#769399] hover:bg-[#627E84] active:scale-95 text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer">
-            start
-          </button>
-          <button id="reset-btn" onclick="resetTimer()" class="min-w-[104px] px-6 py-2 rounded-full bg-[#CFD6DA] hover:bg-[#BCC5CA] active:scale-95 text-[#3E4A52] font-bold text-sm sm:text-base shadow-sm transition cursor-pointer">
-            reset
-          </button>
+        <div class="flex items-baseline gap-1">
+          <span id="negi-count-display" class="font-bubble font-bold text-lg text-[#2B8A92]">30</span>
+          <span class="text-xs font-bold text-[#37474F]">Hành Lá</span>
         </div>
+      </button>
 
-        <!-- Dòng chữ nhỏ gạch chân: ✏️ change time -->
-        <div class="relative mt-3.5">
-          <button onclick="toggleTimeModal()" class="text-xs sm:text-sm font-bold text-[#3E4A52] hover:text-[#45A29E] underline underline-offset-4 flex items-center gap-1 transition cursor-pointer">
-            <span>✏️</span>
-            <span>change time</span>
-          </button>
+      <!-- Nút mở nhanh hộp thoại Visual Novel của Miku -->
+      <button onclick="openMikuVN('chat')" title="Trò chuyện với Miku" class="px-3.5 py-2 rounded-full bg-[#AEECEF] hover:bg-[#83D7DD] text-[#2F3E46] text-xs sm:text-sm font-bold border-2 border-[#37474F] shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+        <span>💬</span>
+        <span class="hidden sm:inline">Miku VN</span>
+      </button>
 
-          <!-- Popover chỉnh thời gian ngay tại chỗ -->
-          <div id="time-popover" class="hidden absolute left-1/2 -translate-x-1/2 top-8 w-64 bg-white rounded-2xl border-2 border-[#475259] p-4 shadow-xl z-40">
-            <div class="flex items-center justify-between mb-2.5">
-              <span class="text-xs font-bold text-[#475259]">⏱️ Cài đặt thời gian</span>
-              <button onclick="toggleTimeModal(false)" class="text-xs font-bold text-slate-400 hover:text-rose-500 cursor-pointer">✕</button>
+      <!-- Nút Bật / Tắt Âm thanh -->
+      <button id="sound-toggle-btn" onclick="toggleSound()" title="Bật/Tắt hiệu ứng âm thanh" class="w-10 h-10 rounded-full bg-white/95 hover:bg-turq-light text-[#2F3E46] border-2 border-[#37474F] shadow-sm flex items-center justify-center text-base transition cursor-pointer">
+        🔊
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- TRANG 1: STUDY DESK (BÀN HỌC CHÍNH)                                   -->
+  <!-- ===================================================================== -->
+  <main id="page-desk" class="max-w-[1340px] mx-auto">
+    <div id="workspace-container" class="glass-panel relative w-full min-h-[calc(100vh-8.5rem)] rounded-[30px] p-5 sm:p-8 md:p-9 overflow-hidden">
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+        <!-- CỘT 1 (TRÁI): ĐỒNG HỒ TRÒN + KHUNG ẢNH POLAROID ĐỘNG LỰC -->
+        <section class="lg:col-span-4 flex flex-col items-center">
+          <!-- Vòng tròn đồng hồ -->
+          <div class="relative flex items-center justify-center">
+            <!-- Huy hiệu đang đeo gắn ở góc trên phải vòng đồng hồ -->
+            <div id="timer-badge-pin" onclick="switchPage('collection')" title="Huy hiệu đang đeo (Bấm để đổi trong Sổ Collection)" class="cursor-pointer absolute -top-2 -right-3 z-20 px-3 py-1 rounded-full bg-white border-2 border-[#37474F] shadow-md flex items-center gap-1 text-xs font-bold text-[#2B8A92] hover:scale-105 transition">
+              <span>🌱</span>
+              <span>Tân Binh</span>
             </div>
 
-            <!-- Các mốc chọn nhanh -->
-            <div class="grid grid-cols-4 gap-1.5 mb-3">
-              <button onclick="setQuickTime(0, 15)" class="py-1 rounded-lg bg-turq-light hover:bg-turq-main text-[#3E4A52] text-xs font-bold border border-turq-main transition cursor-pointer">15s</button>
-              <button onclick="setQuickTime(15, 0)" class="py-1 rounded-lg bg-turq-light hover:bg-turq-main text-[#3E4A52] text-xs font-bold border border-turq-main transition cursor-pointer">15p</button>
-              <button onclick="setQuickTime(25, 0)" class="py-1 rounded-lg bg-turq-light hover:bg-turq-main text-[#3E4A52] text-xs font-bold border border-turq-main transition cursor-pointer">25p</button>
-              <button onclick="setQuickTime(45, 0)" class="py-1 rounded-lg bg-turq-light hover:bg-turq-main text-[#3E4A52] text-xs font-bold border border-turq-main transition cursor-pointer">45p</button>
+            <div id="timer-circle" class="timer-circle flex items-center justify-center select-none">
+              <span id="timer-display" class="timer-bubble-text text-[54px] sm:text-[60px] font-bold tracking-wider">
+                25:00
+              </span>
             </div>
+          </div>
 
-            <!-- Nhập Phút & Giây tùy ý -->
-            <div class="flex items-center gap-2 mb-3">
-              <div class="flex-1">
-                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Phút</label>
-                <input id="input-minutes" type="number" min="0" max="180" value="25" class="w-full px-2.5 py-1.5 rounded-xl border-2 border-[#CFD6DA] focus:border-[#98D5DC] outline-none text-sm font-bold text-center text-[#3E4A52]" />
-              </div>
-              <span class="font-bold text-[#475259] pt-4">:</span>
-              <div class="flex-1">
-                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Giây</label>
-                <input id="input-seconds" type="number" min="0" max="59" value="0" class="w-full px-2.5 py-1.5 rounded-xl border-2 border-[#CFD6DA] focus:border-[#98D5DC] outline-none text-sm font-bold text-center text-[#3E4A52]" />
-              </div>
-            </div>
-
-            <button onclick="applyCustomTime()" class="w-full py-2 rounded-xl bg-[#98D5DC] hover:bg-[#82C9D1] text-[#3E4A52] font-bold text-xs border-2 border-[#475259] transition cursor-pointer">
-              Áp dụng thời gian
+          <!-- Nút start & reset -->
+          <div class="flex items-center justify-center gap-3.5 mt-4">
+            <button id="start-pause-btn" onclick="toggleTimer()" class="min-w-[104px] px-6 py-2 rounded-full bg-[#4EBAC2] hover:bg-[#3EA6AE] active:scale-95 text-white font-bold text-sm sm:text-base border-2 border-[#37474F] shadow-sm transition cursor-pointer">
+              start
+            </button>
+            <button onclick="resetTimer()" class="min-w-[104px] px-6 py-2 rounded-full bg-[#DCE4E7] hover:bg-[#CBD6DA] active:scale-95 text-[#2F3E46] font-bold text-sm sm:text-base border-2 border-[#37474F] shadow-sm transition cursor-pointer">
+              reset
             </button>
           </div>
-        </div>
-      </section>
 
-      <!-- CỘT 2: BẢNG TASK -->
-      <section class="lg:col-span-4 flex flex-col items-start pt-2">
-        <!-- Khung tiêu đề TASK giống mẫu -->
-        <div class="task-header-box w-full max-w-[310px] py-2.5 px-6 flex items-center justify-center">
-          <h2 class="bubble-outline-text text-2xl sm:text-[28px] font-bold uppercase select-none">
-            TASK
+          <!-- Nút chỉnh thời gian -->
+          <div class="relative mt-3">
+            <button onclick="toggleTimeModal()" class="text-xs sm:text-sm font-bold text-[#2F3E46] hover:text-[#2B8A92] underline underline-offset-4 flex items-center gap-1 transition cursor-pointer">
+              <span>✏️</span>
+              <span>change time</span>
+            </button>
+
+            <!-- Popover chỉnh phút/giây -->
+            <div id="time-popover" class="hidden absolute left-1/2 -translate-x-1/2 top-8 w-68 bg-white rounded-2xl border-2 border-[#37474F] p-4 shadow-xl z-40">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-[#37474F]">⏱️ Cài đặt thời gian học</span>
+                <button onclick="toggleTimeModal(false)" class="text-xs font-bold text-slate-400 hover:text-rose-500 cursor-pointer">✕</button>
+              </div>
+              <p class="text-[11px] text-[#2B8A92] font-semibold mb-2.5">Hoàn thành phiên học để nhận Hành Lá 🥬!</p>
+
+              <!-- Mốc chọn nhanh (có nút 10s để test nhanh) -->
+              <div class="grid grid-cols-4 gap-1.5 mb-3">
+                <button onclick="setQuickTime(0, 10)" class="py-1 rounded-lg bg-turq-light hover:bg-turq-main text-[#2F3E46] text-xs font-bold border border-[#37474F]/40 transition cursor-pointer" title="Test nhanh 10 giây">10s</button>
+                <button onclick="setQuickTime(15, 0)" class="py-1 rounded-lg bg-turq-light hover:bg-turq-main text-[#2F3E46] text-xs font-bold border border-[#37474F]/40 transition cursor-pointer">15p</button>
+                <button onclick="setQuickTime(25, 0)" class="py-1 rounded-lg bg-turq-light hover:bg-turq-main text-[#2F3E46] text-xs font-bold border border-[#37474F]/40 transition cursor-pointer">25p</button>
+                <button onclick="setQuickTime(45, 0)" class="py-1 rounded-lg bg-turq-light hover:bg-turq-main text-[#2F3E46] text-xs font-bold border border-[#37474F]/40 transition cursor-pointer">45p</button>
+              </div>
+
+              <div class="flex items-center gap-2 mb-3">
+                <div class="flex-1">
+                  <label class="block text-[10px] font-bold text-slate-500 mb-0.5 text-center">Phút</label>
+                  <input id="input-minutes" type="number" min="0" max="180" value="25" class="w-full px-2 py-1.5 rounded-xl border-2 border-[#CBD6DA] focus:border-[#4EBAC2] outline-none text-sm font-bold text-center" />
+                </div>
+                <span class="font-bold text-[#37474F] pt-4">:</span>
+                <div class="flex-1">
+                  <label class="block text-[10px] font-bold text-slate-500 mb-0.5 text-center">Giây</label>
+                  <input id="input-seconds" type="number" min="0" max="59" value="0" class="w-full px-2.5 py-1.5 rounded-xl border-2 border-[#CBD6DA] focus:border-[#4EBAC2] outline-none text-sm font-bold text-center" />
+                </div>
+              </div>
+
+              <button onclick="applyCustomTime()" class="w-full py-2 rounded-xl bg-[#83D7DD] hover:bg-[#67C5CC] text-[#2F3E46] font-bold text-xs border-2 border-[#37474F] transition cursor-pointer">
+                Áp dụng
+              </button>
+            </div>
+          </div>
+
+          <!-- KHUNG ẢNH POLAROID ĐỘNG LỰC DÁN WASHI TAPE (DÁN LINK ẢNH) -->
+          <div class="polaroid-card relative w-full max-w-[255px] mt-6 p-3 pt-4">
+            <!-- Miếng băng dính Washi Tape trên đỉnh -->
+            <div class="washi-tape w-24 h-5 rounded-sm absolute -top-2.5 left-1/2 -translate-x-1/2 shadow-xs"></div>
+
+            <div class="relative w-full h-36 rounded-xl bg-turq-pale border border-[#37474F]/20 overflow-hidden flex items-center justify-center group">
+              <img
+                id="polaroid-img"
+                src="https://i.pinimg.com/736x/23/27/fa/2327fadc686e926694cdc4c926e9e89f.jpg"
+                alt="Nhân vật động lực"
+                class="w-full h-full object-contain cutout-multiply p-1 transition duration-300"
+                onerror="this.src='https://placehold.co/300x200/D8F6F8/2B8A92?text=Miku+Cheer!'"
+              />
+              <!-- Nút đổi link ảnh nhanh khi hover -->
+              <button onclick="togglePolaroidEditor()" class="opacity-0 group-hover:opacity-100 absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-white/95 text-[#2F3E46] text-[11px] font-bold border border-[#37474F] shadow-sm transition cursor-pointer">
+                🖼️ Đổi ảnh
+              </button>
+            </div>
+
+            <!-- Dòng caption động lực -->
+            <div class="mt-2 text-center">
+              <input
+                id="polaroid-caption"
+                type="text"
+                value="Cố lên! Học xong quay Gacha nha 🥬✨"
+                onchange="savePolaroidSettings()"
+                class="w-full text-center text-xs font-bold text-[#2F3E46] bg-transparent outline-none focus:bg-turq-pale rounded-lg px-1 py-0.5"
+              />
+            </div>
+
+            <!-- Ô dán link ảnh mở rộng -->
+            <div id="polaroid-editor" class="hidden mt-2 pt-2 border-t border-dashed border-[#37474F]/30">
+              <label class="block text-[10px] font-bold text-[#2B8A92] mb-1">Dán link ảnh nhân vật (.jpg / .png):</label>
+              <div class="flex gap-1">
+                <input id="polaroid-url-input" type="text" placeholder="https://..." class="flex-1 px-2 py-1 rounded-lg border border-[#37474F]/40 text-[11px] outline-none" />
+                <button onclick="applyPolaroidUrl()" class="px-2.5 py-1 rounded-lg bg-[#83D7DD] text-[#2F3E46] text-[11px] font-bold border border-[#37474F] cursor-pointer">Lưu</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CỘT 2 (GIỮA): BẢNG TASK KIẾM HÀNH LÁ -->
+        <section class="lg:col-span-4 flex flex-col items-start">
+          <div class="task-header-box w-full max-w-[325px] py-2.5 px-6 flex items-center justify-center">
+            <h2 class="bubble-title text-2xl sm:text-[28px] font-bold uppercase select-none">
+              TASK
+            </h2>
+          </div>
+
+          <div class="mt-3.5 flex items-center justify-between w-full max-w-[325px]">
+            <button onclick="openNewTaskInput()" class="px-5 py-1.5 rounded-full bg-[#DCE4E7] hover:bg-[#CBD6DA] active:scale-95 text-[#2F3E46] font-bold text-sm border-2 border-[#37474F] shadow-sm transition cursor-pointer">
+              + add task
+            </button>
+            <span class="text-xs font-bold text-[#2B8A92] bg-white/80 px-2.5 py-1 rounded-full border border-[#37474F]/20">
+              Tick xong = +2 🥬
+            </span>
+          </div>
+
+          <!-- Form thêm task -->
+          <div id="new-task-form" class="hidden mt-3 w-full max-w-[325px] bg-white rounded-2xl border-2 border-[#37474F] p-3 shadow-md">
+            <input id="new-task-input" type="text" placeholder="Nhập nhiệm vụ học tập..." onkeydown="handleTaskKeydown(event)" class="w-full text-sm font-semibold text-[#2F3E46] placeholder-slate-400 outline-none mb-2.5" />
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="selectTaskPriority('must')" data-prio="must" class="prio-dot w-4 h-4 rounded-full bg-rose-400 border-2 border-transparent hover:scale-110 transition cursor-pointer" title="Quan trọng (Đỏ)"></button>
+                <button type="button" onclick="selectTaskPriority('should')" data-prio="should" class="prio-dot w-4 h-4 rounded-full bg-[#4EBAC2] border-2 border-[#37474F] scale-110 transition cursor-pointer" title="Nên làm (Xanh ngọc)"></button>
+                <button type="button" onclick="selectTaskPriority('extra')" data-prio="extra" class="prio-dot w-4 h-4 rounded-full bg-amber-300 border-2 border-transparent hover:scale-110 transition cursor-pointer" title="Làm thêm (Vàng)"></button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="closeNewTaskInput()" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-500 hover:bg-slate-100 cursor-pointer">Hủy</button>
+                <button type="button" onclick="addTask()" class="px-3.5 py-1 rounded-lg bg-[#83D7DD] hover:bg-[#67C5CC] text-[#2F3E46] text-xs font-bold border border-[#37474F] cursor-pointer">Thêm</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Danh sách task -->
+          <div id="task-list" class="mt-3.5 w-full max-w-[325px] max-h-[400px] overflow-y-auto custom-scroll flex flex-col gap-2.5 pr-1">
+            <!-- Render bằng JS -->
+          </div>
+        </section>
+
+        <!-- CỘT 3 (PHẢI): STICKY NOTES KÉO THẢ -->
+        <section class="lg:col-span-4 flex flex-col items-start">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="createStickyNote()" class="px-4 py-2 rounded-2xl bg-white/95 hover:bg-turq-light active:scale-95 text-[#2F3E46] font-bold text-xs sm:text-sm border-2 border-[#37474F] shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+              <span>+ add sticky note</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Lớp chứa các Sticky Note kéo thả tự do -->
+      <div id="sticky-notes-layer" class="absolute inset-0 pointer-events-none z-20"></div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- TRANG 2: NEGI STORE & MÁY QUAY GACHA MIKU                             -->
+  <!-- ===================================================================== -->
+  <section id="page-store" class="hidden max-w-[1240px] mx-auto">
+    <div class="glass-panel rounded-[30px] p-5 sm:p-8">
+      <!-- Header của Store & Gacha -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b-2 border-[#37474F]/15">
+        <div>
+          <h2 class="font-bubble text-2xl sm:text-3xl font-bold text-[#2B8A92] flex items-center gap-2">
+            <span>🎰 Negi Store & Miku Gacha</span>
           </h2>
+          <p class="text-xs sm:text-sm font-semibold text-[#37474F]/80 mt-0.5">
+            Dùng Hành Lá tích được từ giờ học để quay thẻ Miku hiếm hoặc mua Huy Hiệu gắn lên đồng hồ!
+          </p>
         </div>
+        <button onclick="switchPage('collection')" class="px-4 py-2 rounded-full bg-[#AEECEF] hover:bg-[#83D7DD] text-[#2F3E46] text-xs sm:text-sm font-bold border-2 border-[#37474F] shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+          <span>📖</span> Mở Sổ Collection
+        </button>
+      </div>
 
-        <!-- Nút + add task hình viên thuốc màu xám nhạt -->
-        <div class="mt-3.5 flex items-center gap-2 w-full max-w-[310px]">
-          <button onclick="openNewTaskInput()" class="px-5 py-1.5 rounded-full bg-[#CFD6DA] hover:bg-[#BFC8CD] active:scale-95 text-[#3E4A52] font-bold text-sm shadow-sm transition flex items-center gap-1.5 cursor-pointer">
-            <span>+ add task</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- CỘT TRÁI: MÁY GACHAPON TURQUOISE TƯƠNG TÁC -->
+        <div class="lg:col-span-5 flex flex-col items-center bg-white/90 rounded-[26px] border-2 border-[#37474F] p-6 shadow-md">
+          <span class="px-3 py-1 rounded-full bg-turq-light border border-[#37474F] text-xs font-bold text-[#2B8A92] mb-3">
+            ✨ Máy Quay Nhân Phẩm Miku ✨
+          </span>
+
+          <!-- Cỗ máy Gachapon SVG/CSS -->
+          <div id="gacha-machine-box" class="relative w-60 h-72 flex flex-col items-center select-none my-1">
+            <!-- Nắp trên của máy -->
+            <div class="w-40 h-7 rounded-t-full bg-[#4EBAC2] border-3 border-[#37474F] z-10 flex items-center justify-center">
+              <div class="w-12 h-2 rounded-full bg-white/60"></div>
+            </div>
+
+            <!-- Lồng kính tròn chứa các viên trứng Capsule -->
+            <div class="relative w-52 h-44 -mt-1 rounded-full bg-gradient-to-b from-white/95 via-[#E8FAFB]/90 to-[#BCEFF2]/90 border-4 border-[#37474F] overflow-hidden shadow-inner flex items-center justify-center">
+              <!-- Ánh sáng bóng kính -->
+              <div class="absolute top-3 left-6 w-10 h-5 rounded-full bg-white/80 -rotate-25 pointer-events-none"></div>
+
+              <!-- Các viên trứng Gacha bên trong -->
+              <div id="gacha-capsules-group" class="relative w-full h-full">
+                <!-- Viên 1: Turquoise -->
+                <div class="gacha-cap absolute bottom-3 left-6 w-11 h-11 rounded-full border-2 border-[#37474F] overflow-hidden shadow-sm rotate-12">
+                  <div class="h-1/2 bg-[#67C5CC]"></div>
+                  <div class="h-1/2 bg-white"></div>
+                </div>
+                <!-- Viên 2: Hồng pastel -->
+                <div class="gacha-cap absolute bottom-2 left-20 w-12 h-12 rounded-full border-2 border-[#37474F] overflow-hidden shadow-sm -rotate-12">
+                  <div class="h-1/2 bg-[#FF8FAB]"></div>
+                  <div class="h-1/2 bg-white"></div>
+                </div>
+                <!-- Viên 3: Vàng kem -->
+                <div class="gacha-cap absolute bottom-4 right-6 w-11 h-11 rounded-full border-2 border-[#37474F] overflow-hidden shadow-sm rotate-45">
+                  <div class="h-1/2 bg-[#FFD166]"></div>
+                  <div class="h-1/2 bg-white"></div>
+                </div>
+                <!-- Viên 4: Mint -->
+                <div class="gacha-cap absolute bottom-11 left-12 w-11 h-11 rounded-full border-2 border-[#37474F] overflow-hidden shadow-sm -rotate-30">
+                  <div class="h-1/2 bg-[#80FFDB]"></div>
+                  <div class="h-1/2 bg-white"></div>
+                </div>
+                <!-- Viên 5: Tím pastel -->
+                <div class="gacha-cap absolute bottom-12 right-11 w-10 h-10 rounded-full border-2 border-[#37474F] overflow-hidden shadow-sm rotate-20">
+                  <div class="h-1/2 bg-[#CDB4DB]"></div>
+                  <div class="h-1/2 bg-white"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Thân dưới của máy Gacha (Núm vặn + Khay rơi trứng) -->
+            <div class="w-48 h-24 -mt-3 rounded-b-3xl rounded-t-xl bg-gradient-to-b from-[#83D7DD] to-[#4EBAC2] border-4 border-[#37474F] flex items-center justify-between px-4 pt-2 shadow-md">
+              <!-- Khay lấy trứng -->
+              <div class="w-16 h-12 rounded-xl bg-[#2F3E46] border-2 border-[#37474F] flex items-center justify-center relative overflow-hidden">
+                <div id="dropped-capsule" class="hidden w-9 h-9 rounded-full border-2 border-white overflow-hidden animate-bounce">
+                  <div class="h-1/2 bg-[#FF8FAB]"></div>
+                  <div class="h-1/2 bg-white"></div>
+                </div>
+              </div>
+
+              <!-- Núm vặn Gacha xoay tròn -->
+              <div class="flex flex-col items-center">
+                <div id="gacha-crank" class="w-12 h-12 rounded-full bg-white border-3 border-[#37474F] flex items-center justify-center shadow transition-transform duration-700">
+                  <div class="w-9 h-2.5 rounded-full bg-[#4EBAC2] border border-[#37474F]"></div>
+                </div>
+                <span class="text-[9px] font-bold text-[#2F3E46] mt-0.5">TURN</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nút bấm quay Gacha (15 Hành Lá) -->
+          <button id="pull-gacha-btn" onclick="pullGacha()" class="mt-3 w-full max-w-[240px] py-3 px-5 rounded-full bg-gradient-to-r from-[#4EBAC2] to-[#2B8A92] hover:brightness-105 active:scale-95 text-white font-bubble font-bold text-base border-2 border-[#37474F] shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
+            <span>🎲 Quay Gacha</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-white text-[#2B8A92] text-xs font-bold">15 🥬</span>
           </button>
-          <span id="task-counter" class="text-xs font-bold text-[#63737D] ml-auto">0/0 xong</span>
+
+          <p class="text-[11px] font-semibold text-slate-500 mt-2.5 text-center">
+            Gồm 5 nhân vật: Miku Figure, Curious Miku, Chibi Miku, Nurse Miku & OG Miku!
+          </p>
         </div>
 
-        <!-- Ô nhập task mới (ẩn/hiện mượt mà khi bấm + add task) -->
-        <div id="new-task-form" class="hidden mt-3 w-full max-w-[310px] bg-white/95 rounded-2xl border-2 border-[#475259] p-3 shadow-md">
-          <input id="new-task-input" type="text" placeholder="Nhập việc cần làm hôm nay..." onkeydown="handleTaskKeydown(event)" class="w-full text-sm font-semibold text-[#3E4A52] placeholder-slate-400 outline-none bg-transparent mb-2.5" />
-          <div class="flex items-center justify-between">
-            <!-- Chọn chấm màu ưu tiên nhỏ gọn -->
-            <div class="flex items-center gap-1.5" title="Chọn mức ưu tiên">
-              <button type="button" onclick="selectTaskPriority('must')" data-prio="must" class="prio-dot w-4 h-4 rounded-full bg-rose-400 border-2 border-transparent hover:scale-110 transition cursor-pointer" title="Must (Đỏ)"></button>
-              <button type="button" onclick="selectTaskPriority('should')" data-prio="should" class="prio-dot w-4 h-4 rounded-full bg-[#5BC0BE] border-2 border-[#475259] scale-110 transition cursor-pointer" title="Should (Xanh ngọc)"></button>
-              <button type="button" onclick="selectTaskPriority('extra')" data-prio="extra" class="prio-dot w-4 h-4 rounded-full bg-amber-300 border-2 border-transparent hover:scale-110 transition cursor-pointer" title="Extra (Vàng)"></button>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="closeNewTaskInput()" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-500 hover:bg-slate-100 cursor-pointer">Hủy</button>
-              <button type="button" onclick="addTask()" class="px-3 py-1 rounded-lg bg-[#98D5DC] hover:bg-[#82C9D1] text-[#3E4A52] text-xs font-bold border border-[#475259] cursor-pointer">Thêm</button>
-            </div>
+        <!-- CỘT PHẢI: CỬA HÀNG HUY HIỆU (BADGE STORE) -->
+        <div class="lg:col-span-7 bg-white/90 rounded-[26px] border-2 border-[#37474F] p-6 shadow-md">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bubble font-bold text-xl text-[#2F3E46] flex items-center gap-2">
+              <span>🏅 Cửa Hàng Huy Hiệu</span>
+            </h3>
+            <span class="text-xs font-bold text-[#2B8A92]">Mua xong sẽ tự lưu vào Sổ Collection!</span>
+          </div>
+
+          <div id="badge-store-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Render danh sách huy hiệu bằng JS -->
           </div>
         </div>
 
-        <!-- Danh sách các thẻ Task -->
-        <div id="task-list" class="mt-3.5 w-full max-w-[310px] max-h-[370px] overflow-y-auto custom-scroll flex flex-col gap-2.5 pr-1">
-          <!-- Render bằng JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TRANG 3: MIKU COLLECTION (TRANG RIÊNG - SỔ BÌA CỨNG LẬT TRANG)        -->
+  <!-- ===================================================================== -->
+  <section id="page-collection" class="hidden max-w-[1260px] mx-auto">
+    <!-- Thanh điều hướng trên của trang Collection -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <button onclick="switchPage('desk')" class="px-4 py-2 rounded-full bg-white/95 hover:bg-turq-light text-[#2F3E46] text-xs sm:text-sm font-bold border-2 border-[#37474F] shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+        <span>←</span> Quay lại bàn học
+      </button>
+
+      <div class="bg-white/90 px-4 py-1.5 rounded-full border-2 border-[#37474F] text-xs sm:text-sm font-bold text-[#2B8A92]">
+        📖 Miku & Badge Collection Book
+      </div>
+
+      <button id="toggle-book-btn" onclick="toggleCollectionBook()" class="px-4 py-2 rounded-full bg-[#AEECEF] hover:bg-[#83D7DD] text-[#2F3E46] text-xs sm:text-sm font-bold border-2 border-[#37474F] shadow-sm transition cursor-pointer">
+        Mở Sổ ✨
+      </button>
+    </div>
+
+    <!-- TRẠNG THÁI 1: BÌA SỔ ĐÓNG (Dùng đúng ảnh bìa sổ bạn gửi) -->
+    <div id="book-closed-view" class="flex flex-col items-center justify-center py-4">
+      <div onclick="openCollectionBook()" class="book-cover-card relative w-[300px] sm:w-[360px] aspect-[3/4] bg-white overflow-hidden cursor-pointer group">
+        <!-- Gáy sổ bên trái -->
+        <div class="absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-[#2B8A92]/40 via-white/30 to-transparent z-10 pointer-events-none"></div>
+
+        <img
+          src="https://i.pinimg.com/736x/12/be/0c/12be0cc264b87677c15e17cc8ed57e76.jpg"
+          alt="Bìa sổ Miku Collection"
+          class="w-full h-full object-cover group-hover:scale-103 transition duration-500"
+          onerror="this.src='https://placehold.co/400x540/AEECEF/2F3E46?text=Miku+Collection+Book'"
+        />
+
+        <!-- Nhãn tên sổ nổi bật -->
+        <div class="absolute bottom-5 left-1/2 -translate-x-1/2 w-[85%] bg-white/92 backdrop-blur-sm rounded-2xl border-2 border-[#37474F] p-3 text-center shadow-lg">
+          <p class="font-bubble font-bold text-base sm:text-lg text-[#2B8A92]">Miku & Badge Album</p>
+          <p id="cover-progress-text" class="text-xs font-bold text-[#37474F] mt-0.5">Đã sưu tầm: 0/5 Miku • 1/6 Huy hiệu</p>
+          <span class="inline-block mt-2 px-4 py-1 rounded-full bg-[#4EBAC2] text-white text-xs font-bold border border-[#37474F] group-hover:bg-[#2B8A92] transition">
+            Chạm để mở sổ 📖
+          </span>
         </div>
-      </section>
+      </div>
+    </div>
 
-      <!-- CỘT 3: NÚT + ADD STICKY NOTE & KHÔNG GIAN STICKY NOTES -->
-      <section class="lg:col-span-4 flex flex-col items-start pt-2">
-        <button onclick="createStickyNote()" class="px-4 py-2 rounded-2xl bg-white/95 hover:bg-turq-light active:scale-95 text-[#3E4A52] font-bold text-xs sm:text-sm border-2 border-[#475259]/25 hover:border-[#475259] shadow-sm transition flex items-center gap-1.5 cursor-pointer">
-          <span>+ add sticky note</span>
+    <!-- TRẠNG THÁI 2: SỔ ĐÃ MỞ (Dùng đúng ảnh trang sổ bạn gửi làm nền 2 trang) -->
+    <div id="book-open-view" class="hidden">
+      <div class="book-open-spread relative p-5 sm:p-8 md:p-10">
+        <!-- Đường gáy giữa 2 trang sổ trên màn hình lớn -->
+        <div class="hidden lg:block absolute inset-y-4 left-1/2 -translate-x-1/2 w-6 bg-gradient-to-r from-transparent via-[#37474F]/12 to-transparent pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 relative z-10">
+
+          <!-- TRANG TRÁI: BỘ SƯU TẬP 5 MIKU GACHA (Đã xóa nền trắng hòa vào trang sổ) -->
+          <div class="bg-white/65 backdrop-blur-[2px] rounded-2xl border-2 border-[#37474F]/25 p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b-2 border-dashed border-[#37474F]/25">
+              <h3 class="font-bubble font-bold text-xl text-[#2B8A92] flex items-center gap-1.5">
+                <span>🩵 Miku Gacha Figures</span>
+              </h3>
+              <span id="miku-album-count" class="px-2.5 py-0.5 rounded-full bg-turq-light border border-[#37474F] text-xs font-bold text-[#2F3E46]">
+                0/5
+              </span>
+            </div>
+            <p class="text-xs font-semibold text-[#37474F]/80 mb-4">
+              Bấm vào Miku đã mở khóa để đặt lên khung ảnh Polaroid trên bàn học nha!
+            </p>
+
+            <div id="miku-collection-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+              <!-- Render 5 nhân vật Miku Gacha bằng JS -->
+            </div>
+          </div>
+
+          <!-- TRANG PHẢI: BỘ SƯU TẬP HUY HIỆU (BADGES) ĐÃ NHẬN -->
+          <div class="bg-white/65 backdrop-blur-[2px] rounded-2xl border-2 border-[#37474F]/25 p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b-2 border-dashed border-[#37474F]/25">
+              <h3 class="font-bubble font-bold text-xl text-[#2B8A92] flex items-center gap-1.5">
+                <span>🏅 Huy Hiệu Đã Nhận</span>
+              </h3>
+              <span id="badge-album-count" class="px-2.5 py-0.5 rounded-full bg-turq-light border border-[#37474F] text-xs font-bold text-[#2F3E46]">
+                1/6
+              </span>
+            </div>
+            <p class="text-xs font-semibold text-[#37474F]/80 mb-4">
+              Chọn huy hiệu đã mở khóa để ghim lên chiếc đồng hồ của bạn!
+            </p>
+
+            <div id="badge-collection-grid" class="grid grid-cols-2 gap-3">
+              <!-- Render các huy hiệu bằng JS -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Nút đóng sổ ở cuối trang -->
+        <div class="mt-6 flex justify-center">
+          <button onclick="closeCollectionBook()" class="px-5 py-2 rounded-full bg-white hover:bg-turq-light text-[#2F3E46] text-xs font-bold border-2 border-[#37474F] shadow-sm transition cursor-pointer">
+            📕 Đóng bìa sổ lại
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL HIỂN THỊ KẾT QUẢ QUAY GACHA                                      -->
+  <!-- ===================================================================== -->
+  <div id="gacha-result-modal" class="hidden fixed inset-0 z-50 bg-[#2F3E46]/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-[28px] border-3 border-[#37474F] max-w-sm w-full p-6 text-center shadow-2xl relative">
+      <span id="gacha-result-rarity" class="inline-block px-3.5 py-1 rounded-full bg-[#AEECEF] border-2 border-[#37474F] font-bubble font-bold text-xs text-[#2F3E46] mb-3">
+        SSR ✨
+      </span>
+
+      <div class="w-48 h-48 mx-auto rounded-2xl bg-turq-pale border-2 border-dashed border-[#4EBAC2] flex items-center justify-center p-2 mb-3">
+        <img id="gacha-result-img" src="" alt="Miku Gacha Reward" class="w-full h-full object-contain cutout-multiply" />
+      </div>
+
+      <h3 id="gacha-result-name" class="font-bubble font-bold text-2xl text-[#2B8A92]">
+        Miku Figure
+      </h3>
+      <p id="gacha-result-quote" class="text-xs sm:text-sm font-semibold text-[#37474F] mt-1.5 bg-turq-pale rounded-xl p-2.5 border border-[#83D7DD]">
+        "Cảm ơn cậu đã chăm chỉ học tập nha!"
+      </p>
+
+      <div class="mt-5 flex items-center justify-center gap-2.5">
+        <button onclick="closeGachaModal()" class="px-5 py-2 rounded-full bg-[#DCE4E7] hover:bg-[#CBD6DA] text-[#2F3E46] text-xs font-bold border-2 border-[#37474F] cursor-pointer">
+          Tuyệt vời!
         </button>
-      </section>
+        <button onclick="closeGachaModal(); switchPage('collection'); openCollectionBook();" class="px-5 py-2 rounded-full bg-[#4EBAC2] hover:bg-[#3EA6AE] text-white text-xs font-bold border-2 border-[#37474F] cursor-pointer">
+          Xem trong sổ 📖
+        </button>
+      </div>
     </div>
+  </div>
 
-    <!-- Lớp chứa các Sticky Notes kéo thả tự do trong không gian làm việc -->
-    <div id="sticky-notes-layer" class="absolute inset-0 pointer-events-none z-20">
-      <!-- Các sticky note được render bằng JS tại đây -->
-    </div>
+  <!-- ===================================================================== -->
+  <!-- HỘP THOẠI VISUAL NOVEL CỦA MIKU (VN DIALOGUE BOX)                     -->
+  <!-- ===================================================================== -->
+  <div id="miku-vn-overlay" class="fixed bottom-16 left-1/2 -translate-x-1/2 w-[94%] max-w-[820px] z-40 transition-all duration-300">
+    <div class="vn-dialogue-box relative p-4 sm:p-5">
+      <!-- Thẻ tên Hatsune Miku trên góc trái -->
+      <div class="absolute -top-4 left-5 px-4 py-1 rounded-full bg-[#4EBAC2] border-2 border-[#37474F] text-white font-bubble font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5">
+        <span>🎵</span>
+        <span>Hatsune Miku</span>
+      </div>
 
-  </main>
-
-  <!-- Thanh chuyển giao diện nổi ở dưới cùng (Theme Switcher Dock) -->
-  <footer class="fixed bottom-3.5 left-1/2 -translate-x-1/2 z-40">
-    <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md border-2 border-[#98D5DC] shadow-lg">
-      <span class="text-[11px] font-bold text-slate-400 px-1.5 select-none">Themes:</span>
-      <button onclick="switchTheme('miku')" id="theme-btn-miku" class="px-3.5 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#64DFDF] border border-[#475259]"></span>
-        <span>Miku Turquoise</span>
+      <!-- Nút đóng hộp thoại VN -->
+      <button onclick="closeMikuVN()" title="Thu gọn hộp thoại" class="absolute top-3 right-3.5 w-7 h-7 rounded-full bg-white/80 hover:bg-white text-[#37474F] text-xs font-bold border border-[#37474F]/40 flex items-center justify-center cursor-pointer">
+        ✕
       </button>
-      <button onclick="switchTheme('yellow')" id="theme-btn-yellow" class="px-3.5 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#FFF0A5] border border-[#B5D2F1]"></span>
-        <span>Yellow</span>
+
+      <div class="flex items-start gap-3.5 pt-1">
+        <!-- Avatar chibi nhỏ bên trái hộp thoại -->
+        <div class="hidden sm:flex w-16 h-16 rounded-2xl bg-white border-2 border-[#37474F] overflow-hidden shrink-0 items-center justify-center p-1">
+          <img
+            src="https://i.pinimg.com/1200x/cd/b7/4b/cdb74bedb76f63800faf717c824b270d.jpg"
+            alt="Chibi Miku"
+            class="w-full h-full object-contain cutout-multiply"
+          />
+        </div>
+
+        <div class="flex-1">
+          <!-- Dòng thoại chạy chữ kiểu Visual Novel -->
+          <p id="vn-dialogue-text" class="text-sm sm:text-base font-bold text-[#2F3E46] min-h-[44px] leading-relaxed">
+            Chào mừng cậu quay lại bàn học nhé! Hôm nay tụi mình cùng cày bài kiếm thật nhiều Hành Lá nào~ 🥬🩵
+          </p>
+
+          <!-- Các nút lựa chọn tương tác VN -->
+          <div id="vn-choices-box" class="mt-3 flex flex-wrap gap-2">
+            <!-- Render bằng JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- THANH CHUYỂN TRANG NỔI Ở DƯỚI CÙNG (DOCK NAVIGATION)                   -->
+  <!-- ===================================================================== -->
+  <nav class="fixed bottom-3.5 left-1/2 -translate-x-1/2 z-40">
+    <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md border-2 border-[#37474F] shadow-lg">
+      <button onclick="switchPage('desk')" id="nav-desk" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer">
+        <span>🎧</span>
+        <span>Study Desk</span>
+      </button>
+      <button onclick="switchPage('store')" id="nav-store" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer">
+        <span>🎰</span>
+        <span>Store & Gacha</span>
+      </button>
+      <button onclick="switchPage('collection')" id="nav-collection" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer">
+        <span>📖</span>
+        <span>Miku Collection</span>
       </button>
     </div>
-  </footer>
+  </nav>
 
   <script>
     // =========================================================================
-    // 1. DỮ LIỆU & KHỞI TẠO STATE (Lưu tự động vào localStorage)
+    // 1. DỮ LIỆU CỐ ĐỊNH: 5 MIKU GACHA & 6 HUY HIỆU (BADGES)
     // =========================================================================
-    const STORAGE_KEY = 'unified_study_workspace_v2';
+    const MIKU_GACHA_POOL = [
+      {
+        id: 'miku_figure',
+        name: 'Miku Figure',
+        rarity: 'SSR',
+        img: 'https://i.pinimg.com/736x/a4/d2/b1/a4d2b1515dafdde7bed2b33aba94a1ec.jpg',
+        quote: 'Tada~ Phiên bản Figure đặc biệt đã xuất hiện để cổ vũ cậu học tập nè! ✨'
+      },
+      {
+        id: 'curious_miku',
+        name: 'Curious Miku',
+        rarity: 'SR',
+        img: 'https://i.pinimg.com/736x/23/27/fa/2327fadc686e926694cdc4c926e9e89f.jpg',
+        quote: 'Ơ kìa, hôm nay cậu đang giải bài tập môn gì thế? Cho tớ xem với nào~ 👀🩵'
+      },
+      {
+        id: 'chibi_miku',
+        name: 'Chibi Miku',
+        rarity: 'SR',
+        img: 'https://i.pinimg.com/1200x/cd/b7/4b/cdb74bedb76f63800faf717c824b270d.jpg',
+        quote: 'Cố lên cố lên! Chibi Miku luôn đứng cạnh tiếp sức cho cậu đó! 🎵'
+      },
+      {
+        id: 'nurse_miku',
+        name: 'Nurse Miku',
+        rarity: 'SSR',
+        img: 'https://i.pinimg.com/736x/dc/b5/99/dcb599cfad2ebff93908fc0e175aeaef.jpg',
+        quote: 'Học chăm nhưng nhớ uống đủ nước và nghỉ mắt đúng giờ nhé, y tá Miku dặn rồi đấy! 💉🩵'
+      },
+      {
+        id: 'og_miku',
+        name: 'OG Miku',
+        rarity: 'R',
+        img: 'https://i.pinimg.com/736x/e5/fb/35/e5fb354990e452a0f2cf8e62d28847b0.jpg',
+        quote: 'Giai điệu đầu tiên vang lên! Cùng bắt đầu hành trình chinh phục mục tiêu hôm nay thôi! 🎤'
+      }
+    ];
+
+    const BADGE_CATALOG = [
+      {
+        id: 'badge_rookie',
+        name: 'Tân Binh Hành Lá',
+        icon: '🌱',
+        price: 0,
+        desc: 'Huy hiệu khởi đầu dành cho người mới vào bàn học.'
+      },
+      {
+        id: 'badge_focus',
+        name: 'Nữ Hoàng Tập Trung',
+        icon: '👑',
+        price: 15,
+        desc: 'Tập trung cao độ, không gì làm phân tâm được!'
+      },
+      {
+        id: 'badge_deadline',
+        name: 'Chiến Thần Deadline',
+        icon: '⚡',
+        price: 25,
+        desc: 'Đánh bay mọi bài tập tồn đọng trước giờ G.'
+      },
+      {
+        id: 'badge_idol',
+        name: 'Idol Học Đường 39',
+        icon: '🎤',
+        price: 35,
+        desc: 'Tỏa sáng rực rỡ trên bàn học cùng Miku.'
+      },
+      {
+        id: 'badge_owl',
+        name: 'Cú Đêm Chăm Chỉ',
+        icon: '🌙',
+        price: 45,
+        desc: 'Bền bỉ cày đề ngay cả khi màn đêm buông xuống.'
+      },
+      {
+        id: 'badge_master',
+        name: 'Bậc Thầy Hành Lá',
+        icon: '🥬',
+        price: 60,
+        desc: 'Danh hiệu tối thượng của nhà sưu tầm Miku!'
+      }
+    ];
+
+    // =========================================================================
+    // 2. QUẢN LÝ STATE & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'miku_turquoise_study_gacha_v1';
 
     const DEFAULT_STATE = {
-      activeTheme: 'miku', // 'miku' | 'yellow'
-      bgImage: '', // Tùy chọn ảnh nền Miku custom
-      timer: {
-        minutes: 25,
-        seconds: 0
+      negi: 30, // Tặng sẵn 30 Hành Lá để test quay Gacha / mua huy hiệu ngay
+      soundEnabled: true,
+      timer: { minutes: 25, seconds: 0 },
+      polaroid: {
+        img: 'https://i.pinimg.com/736x/23/27/fa/2327fadc686e926694cdc4c926e9e89f.jpg',
+        caption: 'Cố lên! Học xong quay Gacha nha 🥬✨'
       },
       tasks: [
-        { id: 't1', text: 'Học từ vựng & nghe nhạc thư giãn 🎧', completed: false, priority: 'should' },
-        { id: 't2', text: 'Hoàn thành bài tập chương mới', completed: false, priority: 'must' }
+        { id: 't1', text: 'Hoàn thành 1 phiên đồng hồ kiếm Hành Lá 🥬', completed: false, priority: 'should', rewarded: false },
+        { id: 't2', text: 'Quay thử máy Gacha Miku trong Store 🎰', completed: false, priority: 'must', rewarded: false }
       ],
       stickyNotes: [
         {
-          id: 'sn_welcome',
-          text: 'Cố lên nhé! Hoàn thành xong mục tiêu hôm nay rồi nghỉ ngơi thật chill nha 🩵✨',
+          id: 'sn_1',
+          text: 'Mỗi phiên học xong sẽ nhận được Hành Lá để quay Gacha Miku nè! 🩵✨',
           color: '#E0F7FA',
           sticker: 'headphones',
-          toastVariant: 'mint',
           x: 780,
-          y: 95,
+          y: 80,
           rotate: -1.5
         }
-      ]
+      ],
+      unlockedMikus: {}, // { miku_figure: 1, ... }
+      unlockedBadges: ['badge_rookie'],
+      equippedBadge: 'badge_rookie'
     };
 
     let appState = loadState();
     let selectedPriority = 'should';
+    let currentPage = 'desk';
 
     function loadState() {
       try {
@@ -458,10 +898,13 @@
         return {
           ...DEFAULT_STATE,
           ...parsed,
-          activeTheme: parsed.activeTheme === 'yellow' ? 'yellow' : 'miku',
           timer: { ...DEFAULT_STATE.timer, ...(parsed.timer || {}) },
+          polaroid: { ...DEFAULT_STATE.polaroid, ...(parsed.polaroid || {}) },
           tasks: Array.isArray(parsed.tasks) ? parsed.tasks : DEFAULT_STATE.tasks,
-          stickyNotes: Array.isArray(parsed.stickyNotes) ? parsed.stickyNotes : DEFAULT_STATE.stickyNotes
+          stickyNotes: Array.isArray(parsed.stickyNotes) ? parsed.stickyNotes : DEFAULT_STATE.stickyNotes,
+          unlockedMikus: parsed.unlockedMikus || {},
+          unlockedBadges: Array.isArray(parsed.unlockedBadges) && parsed.unlockedBadges.length ? parsed.unlockedBadges : ['badge_rookie'],
+          equippedBadge: parsed.equippedBadge || 'badge_rookie'
         };
       } catch (e) {
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -472,121 +915,182 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {
-        console.warn('Không thể lưu localStorage:', e);
+        console.warn('Lỗi lưu localStorage:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. HỆ THỐNG ÂM THANH VUI TAI (WEB AUDIO API)
+    // =========================================================================
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!appState.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'click') {
+          // Tiếng bấm nút pop dễ thương
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(620, now);
+          osc.frequency.exponentialRampToValueAtTime(920, now + 0.06);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'coin') {
+          // Tiếng nhận Hành Lá / Hoàn thành task
+          [880, 1174.66].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.08);
+            gain.gain.setValueAtTime(0.15, now + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.28);
+          });
+        } else if (type === 'gacha') {
+          // Tiếng quay máy gacha & mở quà lấp lánh
+          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.09);
+            gain.gain.setValueAtTime(0.15, now + i * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.4);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.09);
+            osc.stop(now + i * 0.09 + 0.42);
+          });
+        } else if (type === 'bell') {
+          // Chuông báo hết giờ học
+          const notes = [587.33, 739.99, 880, 1174.66];
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.16);
+            gain.gain.setValueAtTime(0.16, now + i * 0.16);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.16 + 0.65);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.16);
+            osc.stop(now + i * 0.16 + 0.7);
+          });
+        } else if (type === 'flip') {
+          // Tiếng lật trang sổ nhẹ
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(540, now + 0.12);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      saveState();
+      updateSoundUI();
+      if (appState.soundEnabled) playSound('click');
+      showToast(appState.soundEnabled ? 'Đã bật âm thanh 🔊' : 'Đã tắt âm thanh 🔇');
+    }
+
+    function updateSoundUI() {
+      const btn = document.getElementById('sound-toggle-btn');
+      btn.textContent = appState.soundEnabled ? '🔊' : '🔇';
+    }
+
+    // =========================================================================
+    // 4. ĐIỀU HƯỚNG GIỮA 3 TRANG: STUDY DESK / STORE & GACHA / MIKU COLLECTION
+    // =========================================================================
+    function switchPage(pageName) {
+      playSound('click');
+      currentPage = pageName;
+
+      const pages = ['desk', 'store', 'collection'];
+      pages.forEach(p => {
+        const el = document.getElementById(`page-${p}`);
+        const navBtn = document.getElementById(`nav-${p}`);
+        if (p === pageName) {
+          el.classList.remove('hidden');
+          navBtn.className = 'px-4 py-1.5 rounded-full bg-[#4EBAC2] text-white border-2 border-[#37474F] text-xs sm:text-sm font-bold shadow-xs transition flex items-center gap-1.5 cursor-pointer';
+        } else {
+          el.classList.add('hidden');
+          navBtn.className = 'px-4 py-1.5 rounded-full bg-transparent hover:bg-turq-light text-[#2F3E46] border-2 border-transparent text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer';
+        }
+      });
+
+      if (pageName === 'store') {
+        renderBadgeStore();
+      } else if (pageName === 'collection') {
+        renderCollectionPage();
       }
     }
 
     function showToast(msg) {
-      const box = document.getElementById('toast-box');
+      const container = document.getElementById('toast-container');
       const el = document.createElement('div');
-      el.className = 'px-4 py-2 rounded-full bg-[#475259] text-white text-xs font-bold shadow-lg border border-[#98D5DC] transition-all duration-300';
+      el.className = 'px-4 py-2 rounded-full bg-[#2F3E46] text-white text-xs sm:text-sm font-bold shadow-lg border-2 border-[#83D7DD] transition-all duration-300';
       el.textContent = msg;
-      box.appendChild(el);
+      container.appendChild(el);
       setTimeout(() => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(-8px)';
         setTimeout(() => el.remove(), 300);
-      }, 2200);
+      }, 2400);
     }
 
-    // =========================================================================
-    // 2. CHUYỂN ĐỔI THEME & HÌNH NỀN (MIKU TURQUOISE <-> YELLOW)
-    // =========================================================================
-    function switchTheme(themeName) {
-      appState.activeTheme = themeName === 'yellow' ? 'yellow' : 'miku';
+    function addNegi(amount, reasonText) {
+      appState.negi += amount;
       saveState();
-      applyThemeUI();
-      renderStickyNotes();
-      showToast(appState.activeTheme === 'yellow' ? 'Đã chuyển sang giao diện Yellow 🍞🩵' : 'Đã chuyển sang giao diện Miku Turquoise 🎧🩵');
-    }
-
-    function applyThemeUI() {
-      const body = document.getElementById('main-body');
-      const mikuBtn = document.getElementById('theme-btn-miku');
-      const yellowBtn = document.getElementById('theme-btn-yellow');
-      const mikuBgControl = document.getElementById('miku-bg-control');
-      const resetBtn = document.getElementById('reset-btn');
-
-      if (appState.activeTheme === 'yellow') {
-        body.classList.remove('theme-miku');
-        body.classList.add('theme-yellow');
-        body.style.backgroundImage = '';
-
-        mikuBgControl.classList.add('hidden');
-        resetBtn.className = 'min-w-[104px] px-6 py-2 rounded-full bg-[#E8EDE1] hover:bg-[#DCE3D2] active:scale-95 text-[#3F473E] font-bold text-sm sm:text-base shadow-sm transition cursor-pointer';
-
-        yellowBtn.className = 'px-3.5 py-1 rounded-full bg-[#FFF5D6] text-[#4A5568] border-2 border-[#B5D2F1] text-xs font-bold shadow-xs transition flex items-center gap-1.5 cursor-pointer';
-        mikuBtn.className = 'px-3.5 py-1 rounded-full bg-transparent hover:bg-slate-100 text-slate-500 border-2 border-transparent text-xs font-bold transition flex items-center gap-1.5 cursor-pointer';
-      } else {
-        body.classList.remove('theme-yellow');
-        body.classList.add('theme-miku');
-
-        mikuBgControl.classList.remove('hidden');
-        resetBtn.className = 'min-w-[104px] px-6 py-2 rounded-full bg-[#CFD6DA] hover:bg-[#BCC5CA] active:scale-95 text-[#3E4A52] font-bold text-sm sm:text-base shadow-sm transition cursor-pointer';
-
-        mikuBtn.className = 'px-3.5 py-1 rounded-full bg-[#E0F7FA] text-[#3E4A52] border-2 border-[#475259] text-xs font-bold shadow-xs transition flex items-center gap-1.5 cursor-pointer';
-        yellowBtn.className = 'px-3.5 py-1 rounded-full bg-transparent hover:bg-slate-100 text-slate-500 border-2 border-transparent text-xs font-bold transition flex items-center gap-1.5 cursor-pointer';
-        applyBackground();
-      }
-      updateTimerUI();
-    }
-
-    function applyBackground() {
-      if (appState.activeTheme !== 'miku') return;
-      const body = document.getElementById('main-body');
-      if (appState.bgImage) {
-        body.style.backgroundImage = `url('${appState.bgImage}')`;
-      } else {
-        // Nền minh họa tông xanh ngọc bích & dải tóc twin-tail turquoise bên phải lấy cảm hứng từ ảnh Miku
-        const defaultSvgBg = `data:image/svg+xml;utf8,${encodeURIComponent(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#F7FEFF"/>
-                <stop offset="52%" stop-color="#DCF6F8"/>
-                <stop offset="100%" stop-color="#8CE0E8"/>
-              </linearGradient>
-              <linearGradient id="hair" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#7EE8EE"/>
-                <stop offset="50%" stop-color="#38C4CE"/>
-                <stop offset="100%" stop-color="#1796A1"/>
-              </linearGradient>
-              <radialGradient id="glow" cx="80%" cy="35%" r="55%">
-                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
-                <stop offset="100%" stop-color="#A8ECEF" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="1440" height="900" fill="url(#sky)"/>
-            <circle cx="1150" cy="300" r="520" fill="url(#glow)"/>
-            <!-- Các dải tóc turquoise bay bổng nhẹ nhàng -->
-            <path d="M1440 80 C1150 180, 780 560, 0 760 L0 860 C760 720, 1140 340, 1440 240 Z" fill="url(#hair)" opacity="0.34"/>
-            <path d="M1440 160 C1100 320, 680 650, 0 880 L0 900 L340 900 C840 720, 1190 440, 1440 330 Z" fill="url(#hair)" opacity="0.48"/>
-            <path d="M1440 40 C1220 120, 920 420, 260 730 C760 550, 1180 260, 1440 140 Z" fill="#23AEB9" opacity="0.28"/>
-            <!-- Nốt nhạc & ánh sáng lấp lánh -->
-            <circle cx="1050" cy="180" r="6" fill="#45C4CE" opacity="0.55"/>
-            <circle cx="960" cy="260" r="4" fill="#45C4CE" opacity="0.45"/>
-            <circle cx="1280" cy="140" r="9" fill="#FFFFFF" opacity="0.75"/>
-          </svg>
-        `)}`;
-        body.style.backgroundImage = `url("${defaultSvgBg}")`;
+      updateNegiAndBadgeUI();
+      if (reasonText) {
+        showToast(`${reasonText} (+${amount} Hành Lá 🥬)`);
       }
     }
 
-    function handleBgUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        appState.bgImage = e.target.result;
-        saveState();
-        applyBackground();
-        showToast('Đã cập nhật ảnh nền mới! 🩵');
-      };
-      reader.readAsDataURL(file);
+    function updateNegiAndBadgeUI() {
+      document.getElementById('negi-count-display').textContent = appState.negi;
+
+      const badge = BADGE_CATALOG.find(b => b.id === appState.equippedBadge) || BADGE_CATALOG[0];
+      const headerBadge = document.getElementById('header-equipped-badge');
+      const timerPin = document.getElementById('timer-badge-pin');
+
+      headerBadge.innerHTML = `<span>${badge.icon}</span><span>${badge.name}</span>`;
+      timerPin.innerHTML = `<span>${badge.icon}</span><span>${badge.name}</span>`;
     }
 
     // =========================================================================
-    // 3. ĐỒNG HỒ BẤM GIỜ (TIMER)
+    // 5. ĐỒNG HỒ BẤM GIỜ (TIMER) + THƯỞNG HÀNH LÁ
     // =========================================================================
     let totalSeconds = appState.timer.minutes * 60 + appState.timer.seconds;
     let remainingSeconds = totalSeconds;
@@ -605,53 +1109,21 @@
       const btn = document.getElementById('start-pause-btn');
 
       display.textContent = formatTime(remainingSeconds);
-      const themeTag = appState.activeTheme === 'yellow' ? 'Yellow Study 🍞' : 'Miku Study 🎧';
-      document.title = isRunning ? `(${formatTime(remainingSeconds)}) ${themeTag}` : `Study Workspace — Miku Turquoise & Yellow 🎧🍞`;
+      document.title = isRunning ? `(${formatTime(remainingSeconds)}) Miku Study 🥬` : 'Miku Turquoise Study & Negi Gacha 🎧🥬';
 
-      if (appState.activeTheme === 'yellow') {
-        if (isRunning) {
-          circle.classList.add('running');
-          btn.textContent = 'pause';
-          btn.className = 'min-w-[104px] px-6 py-2 rounded-full bg-[#8CB8E8] hover:bg-[#78A9DF] active:scale-95 text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer';
-        } else {
-          circle.classList.remove('running');
-          btn.textContent = 'start';
-          btn.className = 'min-w-[104px] px-6 py-2 rounded-full bg-[#B5D2F1] hover:bg-[#9EC3EA] active:scale-95 text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer';
-        }
+      if (isRunning) {
+        circle.classList.add('running');
+        btn.textContent = 'pause';
+        btn.className = 'min-w-[104px] px-6 py-2 rounded-full bg-[#2B8A92] hover:bg-[#227178] active:scale-95 text-white font-bold text-sm sm:text-base border-2 border-[#37474F] shadow-sm transition cursor-pointer';
       } else {
-        if (isRunning) {
-          circle.classList.add('running');
-          btn.textContent = 'pause';
-          btn.className = 'min-w-[104px] px-6 py-2 rounded-full bg-[#45A29E] hover:bg-[#3A8E8A] active:scale-95 text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer';
-        } else {
-          circle.classList.remove('running');
-          btn.textContent = 'start';
-          btn.className = 'min-w-[104px] px-6 py-2 rounded-full bg-[#769399] hover:bg-[#627E84] active:scale-95 text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer';
-        }
+        circle.classList.remove('running');
+        btn.textContent = 'start';
+        btn.className = 'min-w-[104px] px-6 py-2 rounded-full bg-[#4EBAC2] hover:bg-[#3EA6AE] active:scale-95 text-white font-bold text-sm sm:text-base border-2 border-[#37474F] shadow-sm transition cursor-pointer';
       }
     }
 
-    function playChimeSound() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
-        notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.16);
-          gain.gain.setValueAtTime(0.14, ctx.currentTime + idx * 0.16);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.16 + 0.6);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + idx * 0.16);
-          osc.stop(ctx.currentTime + idx * 0.16 + 0.65);
-        });
-      } catch (e) {}
-    }
-
     function toggleTimer() {
+      playSound('click');
       if (isRunning) {
         clearInterval(timerInterval);
         isRunning = false;
@@ -662,6 +1134,7 @@
         }
         isRunning = true;
         updateTimerUI();
+
         timerInterval = setInterval(() => {
           if (remainingSeconds > 0) {
             remainingSeconds--;
@@ -670,14 +1143,19 @@
             clearInterval(timerInterval);
             isRunning = false;
             updateTimerUI();
-            playChimeSound();
-            showToast('Ting tong! Hoàn thành phiên học rồi nè 🎉🩵');
+            playSound('bell');
+
+            // Tính thưởng Hành Lá (tối thiểu +5 Hành Lá kể cả khi test 10 giây)
+            const earned = Math.max(5, Math.round(totalSeconds / 60) + 5);
+            addNegi(earned, 'Hoàn thành phiên học!');
+            openMikuVN('finish', earned);
           }
         }, 1000);
       }
     }
 
     function resetTimer() {
+      playSound('click');
       clearInterval(timerInterval);
       isRunning = false;
       remainingSeconds = totalSeconds;
@@ -685,6 +1163,7 @@
     }
 
     function toggleTimeModal(forceState) {
+      playSound('click');
       const pop = document.getElementById('time-popover');
       const shouldShow = typeof forceState === 'boolean' ? forceState : pop.classList.contains('hidden');
       if (shouldShow) {
@@ -708,7 +1187,7 @@
       if (isNaN(m) || m < 0) m = 0;
       if (isNaN(s) || s < 0) s = 0;
       if (s > 59) s = 59;
-      if (m === 0 && s === 0) s = 10; // Tối thiểu 10 giây
+      if (m === 0 && s === 0) s = 10;
 
       appState.timer = { minutes: m, seconds: s };
       saveState();
@@ -723,19 +1202,51 @@
     }
 
     // =========================================================================
-    // 4. DANH SÁCH TASK (Gọn nhẹ, dễ thương, đồng bộ màu Turquoise)
+    // 6. KHUNG ẢNH POLAROID ĐỘNG LỰC (DÁN LINK ẢNH)
+    // =========================================================================
+    function renderPolaroid() {
+      document.getElementById('polaroid-img').src = appState.polaroid.img;
+      document.getElementById('polaroid-caption').value = appState.polaroid.caption;
+      document.getElementById('polaroid-url-input').value = appState.polaroid.img;
+    }
+
+    function togglePolaroidEditor() {
+      playSound('click');
+      document.getElementById('polaroid-editor').classList.toggle('hidden');
+    }
+
+    function applyPolaroidUrl() {
+      playSound('click');
+      const url = document.getElementById('polaroid-url-input').value.trim();
+      if (!url) {
+        showToast('Dán link ảnh vào ô trước nha!');
+        return;
+      }
+      appState.polaroid.img = url;
+      saveState();
+      renderPolaroid();
+      document.getElementById('polaroid-editor').classList.add('hidden');
+      showToast('Đã đổi ảnh khung Polaroid! 🖼️🩵');
+    }
+
+    function savePolaroidSettings() {
+      appState.polaroid.caption = document.getElementById('polaroid-caption').value;
+      saveState();
+    }
+
+    // =========================================================================
+    // 7. DANH SÁCH TASK (TICK HOÀN THÀNH NHẬN +2 HÀNH LÁ)
     // =========================================================================
     const PRIORITY_MAP = {
-      must: { dot: 'bg-rose-400', label: 'Must' },
-      should: { dot: 'bg-[#5BC0BE]', label: 'Should' },
-      extra: { dot: 'bg-amber-300', label: 'Extra' }
+      must: { dot: 'bg-rose-400', label: 'Quan trọng' },
+      should: { dot: 'bg-[#4EBAC2]', label: 'Nên làm' },
+      extra: { dot: 'bg-amber-300', label: 'Làm thêm' }
     };
 
     function openNewTaskInput() {
-      const form = document.getElementById('new-task-form');
-      form.classList.remove('hidden');
-      const input = document.getElementById('new-task-input');
-      input.focus();
+      playSound('click');
+      document.getElementById('new-task-form').classList.remove('hidden');
+      document.getElementById('new-task-input').focus();
     }
 
     function closeNewTaskInput() {
@@ -747,10 +1258,10 @@
       selectedPriority = prio;
       document.querySelectorAll('.prio-dot').forEach(dot => {
         if (dot.dataset.prio === prio) {
-          dot.classList.add('border-[#475259]', 'scale-110');
+          dot.classList.add('border-[#37474F]', 'scale-110');
           dot.classList.remove('border-transparent');
         } else {
-          dot.classList.remove('border-[#475259]', 'scale-110');
+          dot.classList.remove('border-[#37474F]', 'scale-110');
           dot.classList.add('border-transparent');
         }
       });
@@ -773,47 +1284,50 @@
         input.focus();
         return;
       }
-
-      const newTask = {
+      playSound('click');
+      appState.tasks.unshift({
         id: 'task_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         text,
         completed: false,
-        priority: selectedPriority
-      };
-
-      appState.tasks.unshift(newTask);
+        priority: selectedPriority,
+        rewarded: false
+      });
       saveState();
       renderTasks();
       input.value = '';
       input.focus();
-      showToast('Đã thêm task mới! ✨');
     }
 
     function toggleTask(taskId) {
       const task = appState.tasks.find(t => t.id === taskId);
       if (!task) return;
       task.completed = !task.completed;
+
+      if (task.completed && !task.rewarded) {
+        task.rewarded = true;
+        playSound('coin');
+        addNegi(2, 'Xong task!');
+      } else {
+        playSound('click');
+      }
+
       saveState();
       renderTasks();
     }
 
     function deleteTask(taskId) {
+      playSound('click');
       appState.tasks = appState.tasks.filter(t => t.id !== taskId);
       saveState();
       renderTasks();
-      showToast('Đã xóa task');
     }
 
     function renderTasks() {
       const listEl = document.getElementById('task-list');
-      const counterEl = document.getElementById('task-counter');
-      const doneCount = appState.tasks.filter(t => t.completed).length;
-      counterEl.textContent = `${doneCount}/${appState.tasks.length} xong`;
-
       if (appState.tasks.length === 0) {
         listEl.innerHTML = `
-          <div class="rounded-2xl bg-white/75 border-2 border-dashed border-[#98D5DC] p-4 text-center text-xs font-semibold text-[#63737D]">
-            Chưa có task nào. Bấm <b>+ add task</b> để bắt đầu nha! 🩵
+          <div class="rounded-2xl bg-white/80 border-2 border-dashed border-[#4EBAC2] p-4 text-center text-xs font-bold text-[#2F3E46]/70">
+            Chưa có task nào. Bấm <b>+ add task</b> để thêm việc & kiếm Hành Lá nha! 🥬
           </div>
         `;
         return;
@@ -822,13 +1336,13 @@
       listEl.innerHTML = appState.tasks.map(task => {
         const prio = PRIORITY_MAP[task.priority] || PRIORITY_MAP.should;
         return `
-          <div class="group flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/92 hover:bg-white border-2 border-[#475259]/20 hover:border-[#98D5DC] shadow-sm transition">
-            <button type="button" onclick="toggleTask('${task.id}')" aria-label="Hoàn thành task"
-              class="w-5 h-5 rounded-md border-2 border-[#475259] flex items-center justify-center shrink-0 transition cursor-pointer ${task.completed ? 'bg-[#98D5DC]' : 'bg-white hover:bg-turq-light'}">
-              ${task.completed ? `<svg class="w-3.5 h-3.5 text-[#3E4A52]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10.5 8.5 15 16 5.5"/></svg>` : ''}
+          <div class="group flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/95 hover:bg-white border-2 border-[#37474F]/25 hover:border-[#4EBAC2] shadow-sm transition">
+            <button type="button" onclick="toggleTask('${task.id}')"
+              class="w-5 h-5 rounded-md border-2 border-[#37474F] flex items-center justify-center shrink-0 transition cursor-pointer ${task.completed ? 'bg-[#83D7DD]' : 'bg-white hover:bg-turq-light'}">
+              ${task.completed ? `<svg class="w-3.5 h-3.5 text-[#2F3E46]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10.5 8.5 15 16 5.5"/></svg>` : ''}
             </button>
             <span class="w-2.5 h-2.5 rounded-full ${prio.dot} shrink-0" title="${prio.label}"></span>
-            <span onclick="toggleTask('${task.id}')" class="flex-1 text-sm font-semibold cursor-pointer break-words ${task.completed ? 'line-through text-slate-400' : 'text-[#3E4A52]'}">
+            <span onclick="toggleTask('${task.id}')" class="flex-1 text-sm font-bold cursor-pointer break-words ${task.completed ? 'line-through text-slate-400' : 'text-[#2F3E46]'}">
               ${escapeHtml(task.text)}
             </span>
             <button type="button" onclick="deleteTask('${task.id}')" title="Xóa task"
@@ -849,276 +1363,139 @@
     }
 
     // =========================================================================
-    // 5. BỘ STICKER MÀU TURQUOISE SVG & STICKY NOTES KÉO THẢ
+    // 8. STICKY NOTES KÉO THẢ + STICKER SVG MÀU TURQUOISE
     // =========================================================================
     const STICKER_LIBRARY = {
       headphones: {
         name: 'Tai nghe Turquoise',
         svg: `<svg viewBox="0 0 64 64" class="w-9 h-9 drop-shadow">
-          <path d="M14 34 C14 19, 50 19, 50 34" fill="none" stroke="#475259" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M14 34 C14 19, 50 19, 50 34" fill="none" stroke="#37474F" stroke-width="4.5" stroke-linecap="round"/>
           <path d="M14 34 C14 19, 50 19, 50 34" fill="none" stroke="#64DFDF" stroke-width="2.5" stroke-linecap="round"/>
-          <rect x="8" y="31" width="11" height="17" rx="5.5" fill="#48CAE4" stroke="#475259" stroke-width="2.5"/>
-          <rect x="45" y="31" width="11" height="17" rx="5.5" fill="#48CAE4" stroke="#475259" stroke-width="2.5"/>
-          <circle cx="13.5" cy="39.5" r="2.2" fill="#E0FBFC"/>
-          <circle cx="50.5" cy="39.5" r="2.2" fill="#E0FBFC"/>
+          <rect x="8" y="31" width="11" height="17" rx="5.5" fill="#48CAE4" stroke="#37474F" stroke-width="2.5"/>
+          <rect x="45" y="31" width="11" height="17" rx="5.5" fill="#48CAE4" stroke="#37474F" stroke-width="2.5"/>
         </svg>`
       },
       ribbon: {
         name: 'Nơ ruy băng Turquoise',
         svg: `<svg viewBox="0 0 64 64" class="w-9 h-9 drop-shadow">
-          <path d="M32 32 L14 18 C9 15, 7 24, 11 32 C7 40, 9 49, 14 46 Z" fill="#72EFDD" stroke="#475259" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M32 32 L50 18 C55 15, 57 24, 53 32 C57 40, 55 49, 50 46 Z" fill="#72EFDD" stroke="#475259" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M27 38 L20 55 L27 51 L31 56 L34 39" fill="#48CAE4" stroke="#475259" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M37 38 L44 55 L37 51 L33 56 L30 39" fill="#48CAE4" stroke="#475259" stroke-width="2.2" stroke-linejoin="round"/>
-          <rect x="27" y="26" width="10" height="12" rx="4" fill="#90E0EF" stroke="#475259" stroke-width="2.5"/>
+          <path d="M32 32 L14 18 C9 15, 7 24, 11 32 C7 40, 9 49, 14 46 Z" fill="#72EFDD" stroke="#37474F" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M32 32 L50 18 C55 15, 57 24, 53 32 C57 40, 55 49, 50 46 Z" fill="#72EFDD" stroke="#37474F" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="27" y="26" width="10" height="12" rx="4" fill="#90E0EF" stroke="#37474F" stroke-width="2.5"/>
         </svg>`
       },
       cat: {
         name: 'Mèo con Turquoise',
         svg: `<svg viewBox="0 0 64 64" class="w-9 h-9 drop-shadow">
-          <path d="M16 26 L13 11 L26 19 Z" fill="#64DFDF" stroke="#475259" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M48 26 L51 11 L38 19 Z" fill="#64DFDF" stroke="#475259" stroke-width="2.4" stroke-linejoin="round"/>
-          <ellipse cx="32" cy="36" rx="19" ry="15" fill="#80FFDB" stroke="#475259" stroke-width="2.5"/>
-          <circle cx="25" cy="35" r="2.6" fill="#475259"/>
-          <circle cx="39" cy="35" r="2.6" fill="#475259"/>
-          <circle cx="24.2" cy="34.2" r="0.9" fill="#FFF"/>
-          <circle cx="38.2" cy="34.2" r="0.9" fill="#FFF"/>
-          <path d="M29 40 Q32 43 35 40" fill="none" stroke="#475259" stroke-width="2.2" stroke-linecap="round"/>
-          <ellipse cx="19" cy="39" rx="3" ry="1.8" fill="#48CAE4" opacity="0.7"/>
-          <ellipse cx="45" cy="39" rx="3" ry="1.8" fill="#48CAE4" opacity="0.7"/>
+          <path d="M16 26 L13 11 L26 19 Z" fill="#64DFDF" stroke="#37474F" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M48 26 L51 11 L38 19 Z" fill="#64DFDF" stroke="#37474F" stroke-width="2.4" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="36" rx="19" ry="15" fill="#80FFDB" stroke="#37474F" stroke-width="2.5"/>
+          <circle cx="25" cy="35" r="2.6" fill="#37474F"/>
+          <circle cx="39" cy="35" r="2.6" fill="#37474F"/>
+          <path d="M29 40 Q32 43 35 40" fill="none" stroke="#37474F" stroke-width="2.2" stroke-linecap="round"/>
         </svg>`
       },
       star: {
         name: 'Sao băng Turquoise',
         svg: `<svg viewBox="0 0 64 64" class="w-9 h-9 drop-shadow">
-          <path d="M10 50 Q26 36 38 24" fill="none" stroke="#48CAE4" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 7"/>
-          <path d="M43 11 L46.8 20.5 L57 21.5 L49.2 28.2 L51.6 38.2 L43 32.8 L34.4 38.2 L36.8 28.2 L29 21.5 L39.2 20.5 Z" fill="#64DFDF" stroke="#475259" stroke-width="2.4" stroke-linejoin="round"/>
-          <circle cx="20" cy="22" r="3" fill="#72EFDD" stroke="#475259" stroke-width="1.8"/>
-        </svg>`
-      },
-      music: {
-        name: 'Nốt nhạc lấp lánh',
-        svg: `<svg viewBox="0 0 64 64" class="w-9 h-9 drop-shadow">
-          <path d="M24 44 V18 L46 13 V39" fill="none" stroke="#475259" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M24 18 L46 13 V21 L24 26 Z" fill="#64DFDF" stroke="#475259" stroke-width="2.2" stroke-linejoin="round"/>
-          <ellipse cx="19" cy="44" rx="6.5" ry="5" fill="#48CAE4" stroke="#475259" stroke-width="2.4"/>
-          <ellipse cx="41" cy="39" rx="6.5" ry="5" fill="#72EFDD" stroke="#475259" stroke-width="2.4"/>
-          <path d="M51 11 L52.5 15 L56.5 16.5 L52.5 18 L51 22 L49.5 18 L45.5 16.5 L49.5 15 Z" fill="#80FFDB" stroke="#475259" stroke-width="1.6"/>
-        </svg>`
-      },
-      heart: {
-        name: 'Trái tim & Vương miện',
-        svg: `<svg viewBox="0 0 64 64" class="w-9 h-9 drop-shadow">
-          <path d="M20 18 L24 11 L32 16 L40 11 L44 18 Z" fill="#80FFDB" stroke="#475259" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M32 51 C32 51 13 38.5 13 27.5 C13 21.5 18 18 23 18 C27 18 30.5 20.5 32 23.5 C33.5 20.5 37 18 41 18 C46 18 51 21.5 51 27.5 C51 38.5 32 51 32 51 Z" fill="#56CFE1" stroke="#475259" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M43 11 L46.8 20.5 L57 21.5 L49.2 28.2 L51.6 38.2 L43 32.8 L34.4 38.2 L36.8 28.2 L29 21.5 L39.2 20.5 Z" fill="#64DFDF" stroke="#37474F" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="20" cy="22" r="3" fill="#72EFDD" stroke="#37474F" stroke-width="1.8"/>
         </svg>`
       }
     };
 
-    const STICKY_COLORS = [
-      { hex: '#E0F7FA', label: 'Turquoise nhạt' },
-      { hex: '#CFF4F7', label: 'Bạc hà ngọc' },
-      { hex: '#FFE5EC', label: 'Hồng phấn' },
-      { hex: '#FFF6CC', label: 'Vàng kem' },
-      { hex: '#EDE7FF', label: 'Tím pastel' },
-      { hex: '#FFFFFF', label: 'Trắng ngọc' }
-    ];
-
-    // 3 mẫu Sticky Note lát bánh mì nướng (Toast) cho Theme Yellow
-    const TOAST_VARIANTS = {
-      mint: {
-        name: 'Bánh mì Mint dấu cộng',
-        crust: '#FFF7D6',
-        patternId: 'pat-mint-plus',
-        textColor: '#3E5654',
-        dotColor: '#A8F5EC'
-      },
-      heart: {
-        name: 'Bánh mì Trắng trái tim',
-        crust: '#6E6E6E',
-        patternId: 'pat-white-heart',
-        textColor: '#4A4A4A',
-        dotColor: '#6E6E6E'
-      },
-      pink: {
-        name: 'Bánh mì Kem viền hồng',
-        crust: '#FF7096',
-        patternId: 'pat-cream-plus',
-        textColor: '#594A4E',
-        dotColor: '#FF7096'
-      }
-    };
-
-    const TOAST_PATH = "M 62 24 C 102 14, 158 14, 198 24 C 232 33, 242 66, 224 92 C 216 103, 214 110, 215 122 L 218 222 C 219 238, 208 246, 190 246 L 70 246 C 52 246, 41 238, 42 222 L 45 122 C 46 110, 44 103, 36 92 C 18 66, 28 33, 62 24 Z";
+    const STICKY_COLORS = ['#E0F7FA', '#CFF4F7', '#FFE5EC', '#FFF6CC', '#FFFFFF'];
 
     function createStickyNote() {
+      playSound('click');
       const container = document.getElementById('workspace-container');
       const rect = container.getBoundingClientRect();
       const idx = appState.stickyNotes.length;
-      const toastKeys = Object.keys(TOAST_VARIANTS);
 
-      const defaultX = Math.max(40, Math.min(rect.width - 270, 740 + (idx % 3) * 35));
-      const defaultY = Math.max(60, Math.min(rect.height - 255, 85 + (idx % 4) * 42));
+      const defaultX = Math.max(30, Math.min(rect.width - 260, 760 + (idx % 3) * 32));
+      const defaultY = Math.max(60, Math.min(rect.height - 220, 80 + (idx % 4) * 38));
 
-      const note = {
+      appState.stickyNotes.push({
         id: 'sn_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         text: '',
         color: '#E0F7FA',
         sticker: 'ribbon',
-        toastVariant: toastKeys[idx % toastKeys.length],
         x: defaultX,
         y: defaultY,
         rotate: ((idx % 3) - 1) * 1.5
-      };
+      });
 
-      appState.stickyNotes.push(note);
       saveState();
       renderStickyNotes();
-      showToast(appState.activeTheme === 'yellow' ? 'Đã dán sticky note bánh mì! 🍞' : 'Đã dán sticky note mới! 🩵');
     }
 
     function updateStickyText(noteId, value) {
       const note = appState.stickyNotes.find(n => n.id === noteId);
-      if (!note) return;
-      note.text = value;
-      saveState();
+      if (note) {
+        note.text = value;
+        saveState();
+      }
     }
 
     function updateStickyColor(noteId, colorHex) {
+      playSound('click');
       const note = appState.stickyNotes.find(n => n.id === noteId);
-      if (!note) return;
-      note.color = colorHex;
-      saveState();
-      renderStickyNotes();
-    }
-
-    function updateToastVariant(noteId, variantKey) {
-      const note = appState.stickyNotes.find(n => n.id === noteId);
-      if (!note) return;
-      note.toastVariant = variantKey;
-      saveState();
-      renderStickyNotes();
-    }
-
-    function cycleToastVariant(noteId) {
-      const note = appState.stickyNotes.find(n => n.id === noteId);
-      if (!note) return;
-      const keys = Object.keys(TOAST_VARIANTS);
-      const currentIdx = keys.indexOf(note.toastVariant || 'mint');
-      const nextKey = keys[(currentIdx + 1) % keys.length];
-      note.toastVariant = nextKey;
-      saveState();
-      renderStickyNotes();
-      showToast(`Mẫu bánh mì: ${TOAST_VARIANTS[nextKey].name}`);
+      if (note) {
+        note.color = colorHex;
+        saveState();
+        renderStickyNotes();
+      }
     }
 
     function cycleStickySticker(noteId) {
+      playSound('click');
       const note = appState.stickyNotes.find(n => n.id === noteId);
       if (!note) return;
       const keys = Object.keys(STICKER_LIBRARY);
-      const currentIdx = keys.indexOf(note.sticker);
-      const nextKey = keys[(currentIdx + 1) % keys.length];
-      note.sticker = nextKey;
+      note.sticker = keys[(keys.indexOf(note.sticker) + 1) % keys.length];
       saveState();
       renderStickyNotes();
-      showToast(`Sticker: ${STICKER_LIBRARY[nextKey].name}`);
     }
 
     function deleteStickyNote(noteId) {
+      playSound('click');
       appState.stickyNotes = appState.stickyNotes.filter(n => n.id !== noteId);
       saveState();
       renderStickyNotes();
-      showToast('Đã gỡ sticky note');
     }
 
     function renderStickyNotes() {
       const layer = document.getElementById('sticky-notes-layer');
-
-      if (appState.activeTheme === 'yellow') {
-        // Render 3 kiểu Sticky Note lát bánh mì nướng cho Theme Yellow
-        layer.innerHTML = appState.stickyNotes.map(note => {
-          const vKey = note.toastVariant && TOAST_VARIANTS[note.toastVariant] ? note.toastVariant : 'mint';
-          const v = TOAST_VARIANTS[vKey];
-          return `
-            <div id="${note.id}" data-note-id="${note.id}"
-              style="left: ${note.x}px; top: ${note.y}px; transform: rotate(${note.rotate}deg);"
-              onmousedown="startDragNote(event, '${note.id}')"
-              ontouchstart="startDragNote(event, '${note.id}')"
-              class="toast-sticky pointer-events-auto relative flex items-center justify-center">
-
-              <!-- Hình lát bánh mì nướng SVG -->
-              <svg viewBox="0 0 260 265" class="absolute inset-0 w-full h-full pointer-events-none">
-                <path d="${TOAST_PATH}" fill="url(#${v.patternId})" stroke="${v.crust}" stroke-width="16" stroke-linejoin="round" stroke-linecap="round" />
-              </svg>
-
-              <!-- Thanh điều khiển nổi (đổi 3 mẫu bánh mì & xóa) -->
-              <div class="toast-controls absolute -top-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 border border-[#CBDCE2] shadow-sm"
-                onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()">
-                ${Object.entries(TOAST_VARIANTS).map(([k, item]) => `
-                  <button type="button" onclick="updateToastVariant('${note.id}', '${k}')" title="${item.name}"
-                    style="background-color: ${item.dotColor};"
-                    class="w-3.5 h-3.5 rounded-full border border-slate-400 hover:scale-125 transition cursor-pointer ${vKey === k ? 'ring-2 ring-[#B5D2F1]' : ''}"></button>
-                `).join('')}
-                <button type="button" onclick="cycleToastVariant('${note.id}')" title="Đổi mẫu bánh mì tiếp theo"
-                  class="text-[11px] font-bold text-slate-500 hover:text-[#6B9ED4] px-0.5 cursor-pointer">↻</button>
-                <button type="button" onclick="deleteStickyNote('${note.id}')" title="Gỡ sticky note"
-                  class="text-[11px] font-bold text-slate-400 hover:text-rose-500 pl-0.5 cursor-pointer">✕</button>
-              </div>
-
-              <!-- Vùng viết ghi chú bên trong lát bánh mì -->
-              <div class="relative z-10 w-[156px] h-[165px] mt-4 flex flex-col">
-                <textarea rows="6" placeholder="Viết note vào bánh mì..."
-                  onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()"
-                  oninput="updateStickyText('${note.id}', this.value)"
-                  style="color: ${v.textColor};"
-                  class="sticky-textarea w-full h-full text-xs sm:text-[13px] font-bold text-center placeholder-slate-400/70">${escapeHtml(note.text)}</textarea>
-              </div>
-            </div>
-          `;
-        }).join('');
-        return;
-      }
-
-      // Render Sticky Note vuông bo góc kèm Sticker Turquoise cho Theme Miku
       layer.innerHTML = appState.stickyNotes.map(note => {
         const stickerObj = STICKER_LIBRARY[note.sticker] || STICKER_LIBRARY.ribbon;
         return `
-          <div id="${note.id}" data-note-id="${note.id}"
+          <div id="${note.id}"
             style="left: ${note.x}px; top: ${note.y}px; background-color: ${note.color}; transform: rotate(${note.rotate}deg);"
             onmousedown="startDragNote(event, '${note.id}')"
             ontouchstart="startDragNote(event, '${note.id}')"
             class="sticky-note pointer-events-auto p-3.5 flex flex-col justify-between">
-
-            <!-- Thanh trên: Sticker turquoise + nút đổi sticker/màu + nút xóa -->
-            <div class="flex items-center justify-between gap-1 mb-1.5">
-              <button type="button" onclick="event.stopPropagation(); cycleStickySticker('${note.id}')" title="Đổi sticker turquoise (${stickerObj.name})"
-                class="sticker-float -mt-6 -ml-4 cursor-pointer focus:outline-none">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <button type="button" onclick="event.stopPropagation(); cycleStickySticker('${note.id}')" title="Đổi sticker turquoise"
+                class="float-slow -mt-6 -ml-4 cursor-pointer focus:outline-none">
                 ${stickerObj.svg}
               </button>
-
-              <!-- Bảng chấm màu đổi nền giấy note -->
               <div class="flex items-center gap-1" onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()">
                 ${STICKY_COLORS.map(c => `
-                  <button type="button" onclick="updateStickyColor('${note.id}', '${c.hex}')" title="${c.label}"
-                    style="background-color: ${c.hex};"
-                    class="w-3.5 h-3.5 rounded-full border border-[#475259]/60 hover:scale-125 transition cursor-pointer ${note.color === c.hex ? 'ring-2 ring-[#475259]' : ''}"></button>
+                  <button type="button" onclick="updateStickyColor('${note.id}', '${c}')"
+                    style="background-color: ${c};"
+                    class="w-3.5 h-3.5 rounded-full border border-[#37474F]/60 hover:scale-125 transition cursor-pointer ${note.color === c ? 'ring-2 ring-[#37474F]' : ''}"></button>
                 `).join('')}
-                <button type="button" onclick="deleteStickyNote('${note.id}')" title="Xóa note"
-                  class="ml-1 text-xs font-bold text-[#475259]/70 hover:text-rose-500 cursor-pointer">✕</button>
+                <button type="button" onclick="deleteStickyNote('${note.id}')" class="ml-1 text-xs font-bold text-[#37474F]/70 hover:text-rose-500 cursor-pointer">✕</button>
               </div>
             </div>
-
-            <!-- Vùng nhập chữ ghi chú -->
             <textarea rows="4" placeholder="Viết note xinh ở đây..."
               onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()"
               oninput="updateStickyText('${note.id}', this.value)"
-              class="sticky-textarea w-full flex-1 text-sm font-semibold text-[#3E4A52] placeholder-[#475259]/40">${escapeHtml(note.text)}</textarea>
+              class="sticky-textarea w-full flex-1 text-sm font-bold text-[#2F3E46] placeholder-[#37474F]/40">${escapeHtml(note.text)}</textarea>
           </div>
         `;
       }).join('');
     }
 
-    // Kéo thả mượt mà cả chuột và cảm ứng
     let draggingNoteId = null;
     let dragOffsetX = 0;
     let dragOffsetY = 0;
@@ -1127,12 +1504,10 @@
       if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'BUTTON') return;
       const note = appState.stickyNotes.find(n => n.id === noteId);
       const card = document.getElementById(noteId);
-      const container = document.getElementById('workspace-container');
-      if (!note || !card || !container) return;
+      if (!note || !card) return;
 
       const point = e.touches ? e.touches[0] : e;
       const cardRect = card.getBoundingClientRect();
-
       draggingNoteId = noteId;
       dragOffsetX = point.clientX - cardRect.left;
       dragOffsetY = point.clientY - cardRect.top;
@@ -1156,14 +1531,8 @@
       const maxX = Math.max(0, containerRect.width - card.offsetWidth);
       const maxY = Math.max(0, containerRect.height - card.offsetHeight);
 
-      let nextX = point.clientX - containerRect.left - dragOffsetX;
-      let nextY = point.clientY - containerRect.top - dragOffsetY;
-
-      nextX = Math.max(0, Math.min(maxX, nextX));
-      nextY = Math.max(0, Math.min(maxY, nextY));
-
-      note.x = Math.round(nextX);
-      note.y = Math.round(nextY);
+      note.x = Math.round(Math.max(0, Math.min(maxX, point.clientX - containerRect.left - dragOffsetX)));
+      note.y = Math.round(Math.max(0, Math.min(maxY, point.clientY - containerRect.top - dragOffsetY)));
 
       card.style.left = `${note.x}px`;
       card.style.top = `${note.y}px`;
@@ -1180,22 +1549,326 @@
       document.removeEventListener('touchend', stopDragNote);
     }
 
-    // Đóng popover chỉnh giờ khi click ra ngoài
+    // =========================================================================
+    // 9. NEGI STORE & MÁY QUAY GACHA MIKU
+    // =========================================================================
+    let isPullingGacha = false;
+
+    function pullGacha() {
+      if (isPullingGacha) return;
+      const COST = 15;
+      if (appState.negi < COST) {
+        playSound('click');
+        showToast('Chưa đủ 15 Hành Lá rồi! Học thêm chút nữa nha 🥬');
+        return;
+      }
+
+      isPullingGacha = true;
+      appState.negi -= COST;
+      saveState();
+      updateNegiAndBadgeUI();
+      playSound('click');
+
+      const machine = document.getElementById('gacha-machine-box');
+      const crank = document.getElementById('gacha-crank');
+      const capsules = document.querySelectorAll('.gacha-cap');
+      const dropped = document.getElementById('dropped-capsule');
+
+      dropped.classList.add('hidden');
+      machine.classList.add('gacha-shaking');
+      crank.style.transform = 'rotate(360deg)';
+      capsules.forEach(c => c.classList.add('capsule-bouncing'));
+
+      setTimeout(() => {
+        machine.classList.remove('gacha-shaking');
+        crank.style.transform = 'rotate(0deg)';
+        capsules.forEach(c => c.classList.remove('capsule-bouncing'));
+        dropped.classList.remove('hidden');
+
+        // Chọn ngẫu nhiên 1 trong 5 Miku
+        const picked = MIKU_GACHA_POOL[Math.floor(Math.random() * MIKU_GACHA_POOL.length)];
+        appState.unlockedMikus[picked.id] = (appState.unlockedMikus[picked.id] || 0) + 1;
+        saveState();
+
+        playSound('gacha');
+        showGachaResultModal(picked);
+        isPullingGacha = false;
+      }, 1150);
+    }
+
+    function showGachaResultModal(item) {
+      document.getElementById('gacha-result-rarity').textContent = `${item.rarity} ✨`;
+      document.getElementById('gacha-result-img').src = item.img;
+      document.getElementById('gacha-result-name').textContent = item.name;
+      document.getElementById('gacha-result-quote').textContent = `"${item.quote}"`;
+      document.getElementById('gacha-result-modal').classList.remove('hidden');
+    }
+
+    function closeGachaModal() {
+      playSound('click');
+      document.getElementById('gacha-result-modal').classList.add('hidden');
+    }
+
+    function renderBadgeStore() {
+      const grid = document.getElementById('badge-store-grid');
+      grid.innerHTML = BADGE_CATALOG.map(badge => {
+        const owned = appState.unlockedBadges.includes(badge.id);
+        const equipped = appState.equippedBadge === badge.id;
+
+        return `
+          <div class="rounded-2xl border-2 border-[#37474F] p-3.5 flex items-center justify-between gap-3 transition ${owned ? 'bg-turq-pale' : 'bg-white'}">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-white border-2 border-[#37474F] flex items-center justify-center text-2xl shrink-0 shadow-xs">
+                ${badge.icon}
+              </div>
+              <div>
+                <h4 class="font-bubble font-bold text-sm text-[#2F3E46]">${badge.name}</h4>
+                <p class="text-[11px] font-semibold text-slate-500 leading-snug">${badge.desc}</p>
+              </div>
+            </div>
+
+            <div class="shrink-0">
+              ${owned ? `
+                <button onclick="equipBadge('${badge.id}')" class="px-3 py-1.5 rounded-full text-xs font-bold border-2 border-[#37474F] transition cursor-pointer ${equipped ? 'bg-[#2B8A92] text-white' : 'bg-white hover:bg-turq-light text-[#2F3E46]'}">
+                  ${equipped ? 'Đang đeo ✓' : 'Đeo ngay'}
+                </button>
+              ` : `
+                <button onclick="buyBadge('${badge.id}')" class="px-3 py-1.5 rounded-full bg-[#83D7DD] hover:bg-[#67C5CC] text-[#2F3E46] text-xs font-bold border-2 border-[#37474F] shadow-xs transition cursor-pointer">
+                  ${badge.price} 🥬
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buyBadge(badgeId) {
+      const badge = BADGE_CATALOG.find(b => b.id === badgeId);
+      if (!badge || appState.unlockedBadges.includes(badgeId)) return;
+
+      if (appState.negi < badge.price) {
+        playSound('click');
+        showToast(`Cần ${badge.price} Hành Lá để đổi huy hiệu này nha 🥬`);
+        return;
+      }
+
+      appState.negi -= badge.price;
+      appState.unlockedBadges.push(badgeId);
+      appState.equippedBadge = badgeId;
+      saveState();
+
+      playSound('coin');
+      updateNegiAndBadgeUI();
+      renderBadgeStore();
+      showToast(`Đã nhận huy hiệu "${badge.name}"! 🏅`);
+    }
+
+    function equipBadge(badgeId) {
+      if (!appState.unlockedBadges.includes(badgeId)) return;
+      playSound('click');
+      appState.equippedBadge = badgeId;
+      saveState();
+      updateNegiAndBadgeUI();
+      if (currentPage === 'store') renderBadgeStore();
+      if (currentPage === 'collection') renderCollectionPage();
+      showToast('Đã ghim huy hiệu lên đồng hồ! ✨');
+    }
+
+    // =========================================================================
+    // 10. TRANG RIÊNG: SỔ MIKU COLLECTION (MỞ BÌA / LẬT TRANG)
+    // =========================================================================
+    let isBookOpen = false;
+
+    function toggleCollectionBook() {
+      if (isBookOpen) closeCollectionBook();
+      else openCollectionBook();
+    }
+
+    function openCollectionBook() {
+      playSound('flip');
+      isBookOpen = true;
+      document.getElementById('book-closed-view').classList.add('hidden');
+      document.getElementById('book-open-view').classList.remove('hidden');
+      document.getElementById('toggle-book-btn').textContent = 'Đóng Sổ 📕';
+      renderCollectionPage();
+    }
+
+    function closeCollectionBook() {
+      playSound('flip');
+      isBookOpen = false;
+      document.getElementById('book-open-view').classList.add('hidden');
+      document.getElementById('book-closed-view').classList.remove('hidden');
+      document.getElementById('toggle-book-btn').textContent = 'Mở Sổ ✨';
+      renderCollectionPage();
+    }
+
+    function setPolaroidFromCollection(mikuId) {
+      const item = MIKU_GACHA_POOL.find(m => m.id === mikuId);
+      if (!item || !appState.unlockedMikus[mikuId]) return;
+      playSound('click');
+      appState.polaroid.img = item.img;
+      appState.polaroid.caption = `${item.name}: ${item.quote}`;
+      saveState();
+      renderPolaroid();
+      showToast(`Đã đặt ${item.name} lên khung ảnh bàn học! 🖼️🩵`);
+    }
+
+    function renderCollectionPage() {
+      const unlockedMikuIds = Object.keys(appState.unlockedMikus).filter(k => appState.unlockedMikus[k] > 0);
+      const mikuCountText = `${unlockedMikuIds.length}/${MIKU_GACHA_POOL.length}`;
+      const badgeCountText = `${appState.unlockedBadges.length}/${BADGE_CATALOG.length}`;
+
+      document.getElementById('cover-progress-text').textContent = `Đã sưu tầm: ${mikuCountText} Miku • ${badgeCountText} Huy hiệu`;
+      document.getElementById('miku-album-count').textContent = mikuCountText;
+      document.getElementById('badge-album-count').textContent = badgeCountText;
+
+      // Render 5 thẻ Miku Gacha trên trang trái của sổ (hòa trộn nền trắng bằng cutout-multiply)
+      const mikuGrid = document.getElementById('miku-collection-grid');
+      mikuGrid.innerHTML = MIKU_GACHA_POOL.map(item => {
+        const count = appState.unlockedMikus[item.id] || 0;
+        const unlocked = count > 0;
+
+        return `
+          <div onclick="${unlocked ? `setPolaroidFromCollection('${item.id}')` : ''}"
+            class="relative rounded-2xl border-2 ${unlocked ? 'border-[#37474F] bg-white/85 hover:bg-white cursor-pointer shadow-sm' : 'border-dashed border-[#37474F]/30 bg-white/40'} p-2.5 flex flex-col items-center text-center transition">
+            <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold border ${unlocked ? 'bg-[#AEECEF] border-[#37474F] text-[#2F3E46]' : 'bg-slate-200 border-transparent text-slate-400'}">
+              ${item.rarity}
+            </span>
+            ${unlocked ? `<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-[#2B8A92] text-white text-[9px] font-bold">x${count}</span>` : ''}
+
+            <div class="w-24 h-24 mt-3 flex items-center justify-center">
+              <img
+                src="${item.img}"
+                alt="${item.name}"
+                class="w-full h-full object-contain cutout-multiply transition ${unlocked ? '' : 'brightness-0 opacity-20'}"
+              />
+            </div>
+
+            <p class="font-bubble font-bold text-xs mt-1.5 ${unlocked ? 'text-[#2F3E46]' : 'text-slate-400'}">
+              ${unlocked ? item.name : '???'}
+            </p>
+            ${unlocked ? `<span class="text-[9px] font-bold text-[#2B8A92] mt-0.5">Chạm để trưng bày</span>` : `<span class="text-[9px] text-slate-400 mt-0.5">Quay Gacha để mở</span>`}
+          </div>
+        `;
+      }).join('');
+
+      // Render các huy hiệu trên trang phải của sổ
+      const badgeGrid = document.getElementById('badge-collection-grid');
+      badgeGrid.innerHTML = BADGE_CATALOG.map(badge => {
+        const unlocked = appState.unlockedBadges.includes(badge.id);
+        const equipped = appState.equippedBadge === badge.id;
+
+        return `
+          <div onclick="${unlocked ? `equipBadge('${badge.id}')` : ''}"
+            class="relative rounded-2xl border-2 p-3 flex flex-col items-center text-center transition ${unlocked ? 'border-[#37474F] bg-white/90 hover:bg-white cursor-pointer shadow-sm' : 'border-dashed border-[#37474F]/25 bg-white/35 opacity-60'}">
+            <div class="w-12 h-12 rounded-full bg-turq-light border-2 border-[#37474F] flex items-center justify-center text-2xl mb-1.5">
+              ${unlocked ? badge.icon : '🔒'}
+            </div>
+            <p class="font-bubble font-bold text-xs text-[#2F3E46]">${badge.name}</p>
+            <span class="mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${equipped ? 'bg-[#2B8A92] text-white' : unlocked ? 'bg-turq-light text-[#2B8A92]' : 'text-slate-400'}">
+              ${equipped ? 'Đang đeo ✓' : unlocked ? 'Chạm để đeo' : 'Chưa mở khóa'}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 11. HỘP THOẠI VISUAL NOVEL TƯƠNG TÁC CỦA MIKU
+    // =========================================================================
+    let vnTypeInterval = null;
+
+    function typeWriterText(fullText) {
+      clearInterval(vnTypeInterval);
+      const textEl = document.getElementById('vn-dialogue-text');
+      textEl.textContent = '';
+      let i = 0;
+      vnTypeInterval = setInterval(() => {
+        if (i < fullText.length) {
+          textEl.textContent += fullText.charAt(i);
+          i++;
+        } else {
+          clearInterval(vnTypeInterval);
+        }
+      }, 22);
+    }
+
+    function openMikuVN(mode = 'welcome', earnedNegi = 0) {
+      const overlay = document.getElementById('miku-vn-overlay');
+      const choicesBox = document.getElementById('vn-choices-box');
+      overlay.classList.remove('hidden');
+
+      if (mode === 'finish') {
+        typeWriterText(`Hoan hô! Cậu vừa hoàn thành xuất sắc phiên học và nhận được +${earnedNegi} Hành Lá 🥬! Cậu muốn làm gì tiếp theo nào?`);
+        choicesBox.innerHTML = `
+          <button onclick="closeMikuVN(); switchPage('store');" class="px-3.5 py-1.5 rounded-full bg-[#4EBAC2] hover:bg-[#3EA6AE] text-white text-xs font-bold border-2 border-[#37474F] cursor-pointer">
+            Đi quay Gacha Miku ngay! 🎰
+          </button>
+          <button onclick="closeMikuVN()" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-turq-light text-[#2F3E46] text-xs font-bold border-2 border-[#37474F] cursor-pointer">
+            Nghỉ giải lao xíu rồi học tiếp 🩵
+          </button>
+        `;
+      } else {
+        typeWriterText('Chào mừng cậu quay lại bàn học nhé! Hôm nay tụi mình cùng tập trung kiếm thật nhiều Hành Lá để sưu tầm đủ bộ Miku nào~ 🥬🩵');
+        choicesBox.innerHTML = `
+          <button onclick="vnReply('start')" class="px-3.5 py-1.5 rounded-full bg-[#4EBAC2] hover:bg-[#3EA6AE] text-white text-xs font-bold border-2 border-[#37474F] cursor-pointer">
+            Bắt đầu tính giờ học luôn! ⏱️
+          </button>
+          <button onclick="vnReply('gacha')" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-turq-light text-[#2F3E46] text-xs font-bold border-2 border-[#37474F] cursor-pointer">
+            Ghé thăm Negi Store & Gacha 🎰
+          </button>
+          <button onclick="closeMikuVN()" class="px-3.5 py-1.5 rounded-full bg-white/80 hover:bg-white text-slate-600 text-xs font-bold border border-[#37474F]/40 cursor-pointer">
+            Cảm ơn Miku nha!
+          </button>
+        `;
+      }
+    }
+
+    function vnReply(choice) {
+      playSound('click');
+      const choicesBox = document.getElementById('vn-choices-box');
+      if (choice === 'start') {
+        typeWriterText('Quyết tâm cao độ luôn! Tớ đã bật đồng hồ giúp cậu rồi đó, cố lên nhé~ 🎵✨');
+        choicesBox.innerHTML = `
+          <button onclick="closeMikuVN()" class="px-4 py-1.5 rounded-full bg-[#83D7DD] text-[#2F3E46] text-xs font-bold border-2 border-[#37474F] cursor-pointer">
+            Vào bàn học thôi!
+          </button>
+        `;
+        if (!isRunning) toggleTimer();
+      } else if (choice === 'gacha') {
+        closeMikuVN();
+        switchPage('store');
+      }
+    }
+
+    function closeMikuVN() {
+      playSound('click');
+      clearInterval(vnTypeInterval);
+      document.getElementById('miku-vn-overlay').classList.add('hidden');
+    }
+
+    // Đóng popover chỉnh giờ khi bấm ra ngoài
     document.addEventListener('click', (e) => {
       const pop = document.getElementById('time-popover');
-      const triggerBtn = e.target.closest('[onclick*="toggleTimeModal"]');
-      if (pop && !pop.classList.contains('hidden') && !pop.contains(e.target) && !triggerBtn) {
+      const trigger = e.target.closest('[onclick*="toggleTimeModal"]');
+      if (pop && !pop.classList.contains('hidden') && !pop.contains(e.target) && !trigger) {
         pop.classList.add('hidden');
       }
     });
 
     // =========================================================================
-    // 6. KHỞI CHẠY ỨNG DỤNG
+    // 12. KHỞI CHẠY ỨNG DỤNG
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
-      applyThemeUI();
+      updateSoundUI();
+      updateNegiAndBadgeUI();
+      updateTimerUI();
+      renderPolaroid();
       renderTasks();
       renderStickyNotes();
+      switchPage('desk');
+      openMikuVN('welcome');
     });
   </script>
 </body>
